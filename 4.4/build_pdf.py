@@ -90,7 +90,6 @@ P('Configuración clave','H2x'),
 code("# Compose: dos réplicas de la misma imagen, cada una identificada\napi1: INSTANCE_ID=api-8001  ports: 127.0.0.1:8001:8000\napi2: INSTANCE_ID=api-8002  ports: 127.0.0.1:8002:8000\n# NGINX upstream round-robin: api1:8000 + api2:8000\n# Liveness Docker: GET /api/health; PostgreSQL no publica 5432\nproxy_connect_timeout 1s; proxy_read_timeout 8s; proxy_next_upstream_tries 2;\nproxy_next_upstream error timeout http_502 http_504; # no reintenta 503"),
 P('El middleware valida o genera `X-Correlation-ID`; la respuesta y el log Laravel comparten ese valor. NGINX registra también upstream, status y duración. `nginx -t` terminó con “syntax is ok” y “test is successful”.','Bodyx'),
 P('Archivos principales: `4.4/compose.yaml`, `4.4/nginx/default.conf` y el proyecto autónomo `4.4/proyecto/` (Dockerfile, rutas, controladores, middleware y probe PDO). Compose carga `.env` solo en runtime; `.env` y credenciales quedan excluidos de Git, contexto e informe.','Smallx'),
-PageBreak(),
 P('PRUEBAS Y RESULTADOS','H1x'),
 P('Prueba local previa: `/api/health` 200 y `/api/ready` 200. Luego el proxy recibió seis consultas por escenario normal y de base detenida/restaurada. Los registros Laravel/NGINX se buscaron por los mismos IDs.','Bodyx'),
 table([
