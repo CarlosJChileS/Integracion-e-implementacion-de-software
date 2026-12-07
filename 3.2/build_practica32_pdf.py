@@ -37,10 +37,11 @@ story = [
     Paragraph('Patrones de enrutamiento y distribución lógica', P['TitleX']),
     Paragraph('Práctica individual 3.2 · Integración e Implementación de Software', P['BodyX']),
     Paragraph('<b>Estudiante:</b> Carlos Chile &nbsp;&nbsp; <b>Nivel / paralelo:</b> 8.º / A &nbsp;&nbsp; <b>Fecha:</b> 20 de noviembre de 2026', P['BodyX']),
+    Paragraph('<b>Repositorio GitHub:</b> <link href="https://github.com/CarlosJChileS/Integracion-e-implementacion-de-software/tree/main/3.2" color="#28645a">https://github.com/CarlosJChileS/Integracion-e-implementacion-de-software/tree/main/3.2</link>', P['SmallX']),
     Paragraph('Objetivo y resultado', P['HeadX']),
-    Paragraph('Implementé Content-Based Router y Message Filter en el proceso ILIA de inscripciones. El cliente produce un evento JSON; la API lo valida, filtra prioridad baja antes de enrutar, ejecuta una operación real de EnrollmentService y registra sus decisiones con ID de correlación. Los seis casos Postman prueban tres consumidores, tipo desconocido, prioridad filtrada y campo obligatorio ausente.', P['BodyX']),
+    Paragraph('Implementé Content-Based Router y Message Filter en el proceso ILIA de inscripciones. El cliente produce un evento JSON; la API lo valida, filtra prioridad baja antes de enrutar, publica los eventos válidos en una cola persistente y devuelve HTTP 202 con ID de correlación. Un worker Laravel ejecuta EnrollmentService después. Los seis casos Postman verifican aceptación, destinos, filtro y validación.', P['BodyX']),
     Paragraph('Alcance de la implementación', P['HeadX']),
-    Paragraph('La solución amplía la API Laravel del proyecto de aula y opera sobre SQLite usando el usuario autenticado. Los consumidores son clases Laravel sincrónicas: crean, actualizan o cancelan inscripciones reales. No se configuró RabbitMQ ni otra cola; se indica esta limitación de transporte, como pide la guía.', P['BodyX']),
+    Paragraph('La solución amplía la API Laravel del proyecto de aula y opera sobre SQLite usando el usuario autenticado. El productor encola un job ShouldQueue en inscripciones sobre el driver database. El worker independiente llama a los consumidores Laravel y persiste los cambios. No se configura RabbitMQ; se aprovecha la cola persistente de base de datos que ya usa el proyecto.', P['BodyX']),
     Paragraph('Contrato JSON', P['HeadX']),
     Paragraph('<font name="Courier">{ "id": "11111111-1111-4111-8111-111111111111", "type": "enrollment.created",<br/>  "priority": "normal", "data": { "course_slug": "prompting-para-docentes" } }</font>', P['SmallX']),
     Paragraph('Se exige id, type, priority y data. Los identificadores usan UUID. created requiere course_slug; updated requiere enrollment_id y course_slug; cancelled requiere enrollment_id. priority acepta baja, normal o alta. La API conserva X-Correlation-ID o genera un UUID.', P['BodyX']),
@@ -60,16 +61,16 @@ table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#173C3A')
 story += [table, PageBreak(), Paragraph('Flujo y pruebas', P['HeadX']), Paragraph('El productor envía el evento a la API protegida con Sanctum. Tras validar el contrato, Message Filter detiene la prioridad baja; si pasa, Content-Based Router elige al consumidor o marca el evento como no_enrutable. Las decisiones se correlacionan y se guardan en Laravel log.', P['BodyX'])]
 cases = [
     ['Caso', 'Resultado esperado', 'HTTP'],
-    ['01 Creada', 'inscripciones · consumido', '200'],
-    ['02 Actualizada', 'actualizaciones · consumido', '200'],
-    ['03 Cancelada', 'cancelaciones · consumido', '200'],
+    ['01 Creada', 'inscripciones · job recibido', '202'],
+    ['02 Actualizada', 'actualizaciones · job recibido', '202'],
+    ['03 Cancelada', 'cancelaciones · job recibido', '202'],
     ['04 Desconocido', 'no_enrutables · no_enrutable', '202'],
     ['05 Prioridad baja', 'filtrados · el router no se ejecuta', '200'],
     ['06 Falta course_slug', 'error data.course_slug', '422'],
 ]
 table2 = Table([[Paragraph(str(cell), P['SmallX']) for cell in row] for row in cases], colWidths=[36 * mm, 98 * mm, 36 * mm], repeatRows=1)
 table2.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#173C3A')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('GRID',(0,0),(-1,-1),0.4,colors.HexColor('#D6DED8')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#F3F5F1')]),('VALIGN',(0,0),(-1,-1),'TOP')]))
-story += [table2, Spacer(1, 8), Paragraph('Evidencia de ejecución', P['HeadX']), Paragraph('Ejecuté la colección con Postman CLI 1.90.0 contra el servidor Laravel local y una SQLite aislada. Las seis solicitudes y sus seis assertions pasaron. Las capturas incluyen el JSON solicitado, respuesta HTTP, efecto persistido del consumidor y la traza local vinculada por correlation_id. No se incluyen tokens.', P['BodyX']), Paragraph('Postman CLI: 6 de 6 casos aprobados. PHPUnit: 6 de 6 casos funcionales (37 aserciones); además pasan las 14 pruebas del contrato de inscripciones.', P['BodyX']), Paragraph('Implementación', P['HeadX'])]
+story += [table2, Spacer(1, 8), Paragraph('Evidencia de ejecución', P['HeadX']), Paragraph('Ejecuté la colección con Postman CLI 1.90.0 contra Laravel y SQLite aislada. Los seis casos y seis assertions pasaron: tres eventos válidos respondieron 202; desconocido, filtro e inválido conservaron sus resultados esperados. La cola registró tres jobs pendientes; el worker los procesó en orden y vació inscripciones. La inscripción de laboratorio terminó cancelada. No se incluyen tokens.', P['BodyX']), Paragraph('PHPUnit: 9 pruebas y 42 aserciones de eventos, incluida la acción persistente desde el job. También pasan las 14 pruebas y 63 aserciones del contrato de inscripciones.', P['BodyX']), Paragraph('Implementación', P['HeadX'])]
 
 
 class MessageFlow(Flowable):
@@ -102,39 +103,47 @@ class MessageFlow(Flowable):
             for delta in (-0.45, 0.45):
                 canvas.line(x2, y2, x2 - 6 * __import__('math').cos(angle + delta), y2 - 6 * __import__('math').sin(angle + delta))
 
-        box(0, 102, 60, 32, ['Productor', 'cliente ILIA'])
-        box(75, 102, 85, 32, ['API + Sanctum', 'validación'])
-        box(180, 102, 85, 32, ['Message Filter', 'prioridad baja'], '#E5EFE9')
-        box(295, 102, 90, 32, ['Content-Based', 'Router'])
-        arrow(60, 118, 75, 118)
-        arrow(160, 118, 180, 118)
-        arrow(265, 118, 295, 118)
-        box(0, 48, 90, 38, ['inscripciones', 'crea inscripción'])
-        box(132, 48, 90, 38, ['actualizaciones', 'cambia curso'])
-        box(264, 48, 90, 38, ['cancelaciones', 'elimina propia'])
+        box(0, 102, 50, 32, ['Productor', 'ILIA'])
+        box(58, 102, 63, 32, ['API + Auth', 'validación'])
+        box(130, 102, 70, 32, ['Filtro', 'prioridad'], '#E5EFE9')
+        box(209, 102, 65, 32, ['Router', 'por type'])
+        box(283, 102, 80, 32, ['Cola DB', 'inscripciones'])
+        box(372, 102, 70, 32, ['Worker', 'queue:work'])
+        arrow(50, 118, 58, 118)
+        arrow(121, 118, 130, 118)
+        arrow(200, 118, 209, 118)
+        box(247, 48, 68, 38, ['created', 'consumer'])
+        box(322, 48, 68, 38, ['updated', 'consumer'])
+        box(397, 48, 68, 38, ['cancelled', 'consumer'])
         box(132, 0, 105, 32, ['No reconocido', 'no_enrutables · 202'], '#F7EEDC')
         box(0, 0, 95, 32, ['Baja prioridad', 'filtrado; sin destino'], '#F7EEDC')
         arrow(45, 102, 45, 86)
         canvas.setStrokeColor(colors.HexColor('#607C70'))
         canvas.setLineWidth(1.2)
-        canvas.line(340, 102, 340, 94)
-        canvas.line(45, 94, 309, 94)
-        arrow(45, 94, 45, 86)
-        arrow(177, 94, 177, 86)
-        arrow(309, 94, 309, 86)
-        canvas.line(385, 118, 405, 118)
-        canvas.line(405, 118, 405, 16)
-        arrow(405, 16, 237, 16)
+        arrow(274, 118, 283, 118)
+        canvas.setFont('Helvetica-Bold', 7)
+        canvas.setFillColor(colors.HexColor('#C36E4B'))
+        canvas.drawCentredString(323, 90, '202 + correlation_id')
+        arrow(363, 118, 372, 118)
+        canvas.line(407, 102, 407, 94)
+        canvas.line(281, 94, 431, 94)
+        arrow(281, 94, 281, 86)
+        arrow(356, 94, 356, 86)
+        arrow(431, 94, 431, 86)
+        canvas.setFont('Helvetica', 7)
+        canvas.setFillColor(colors.HexColor('#53665F'))
+        canvas.drawString(300, 5, 'Cada job conserva message_id y correlation_id; operación final en SQLite.')
 
 
-story += [Paragraph('Implementación y flujo', P['HeadX']), Paragraph('El código individual incluye el router EnrollmentEventRouter, el filtro EnrollmentEventFilter y tres consumidores: EnrollmentCreatedConsumer, EnrollmentUpdatedConsumer y EnrollmentCancelledConsumer. Estos llaman a EnrollmentService. El código y la prueba funcional se adjuntan en el ZIP y están disponibles en el <link href="https://github.com/CarlosJChileS/Integracion-e-implementacion-de-software/tree/main/3.2" color="#28645a">repositorio del proyecto</link>. El siguiente flujo refleja el orden implementado; el diagrama Mermaid queda disponible para editar.', P['BodyX']), MessageFlow(), Paragraph('Conclusión individual', P['HeadX']), Paragraph('Enrutar selecciona un consumidor por tipo; filtrar detiene prioridad baja antes de enrutar. Los consumidores ejecutan operaciones reales sobre inscripciones del usuario autenticado. Los tipos desconocidos se registran como no_enrutables. No hay broker ni cola real: las clases Laravel simulan la entrega y procesan sincrónicamente.', P['BodyX']), PageBreak(), Paragraph('Evidencias de las pruebas', P['HeadX']), Paragraph('Las siguientes capturas proceden de Postman CLI contra la API Laravel y muestran la solicitud, respuesta HTTP y traza del servidor para cada caso obligatorio.', P['BodyX'])]
-for index, label in enumerate(['Creación', 'Actualización', 'Cancelación', 'Tipo desconocido', 'Prioridad baja filtrada', 'Campo obligatorio ausente'], start=1):
+story += [Paragraph('Implementación y flujo', P['HeadX']), Paragraph('El código individual incluye el router, el filtro, el controlador productor y ProcessEnrollmentEvent, que implementa ShouldQueue. La cola database conserva mensajes en inscripciones; el worker invoca EnrollmentEventConsumer y sus tres consumidores, que llaman a EnrollmentService. El código y las pruebas se incluyen en el ZIP. El diagrama Mermaid refleja el flujo asíncrono.', P['BodyX']), MessageFlow(), Paragraph('Conclusión individual', P['HeadX']), Paragraph('Enrutar elige destino por contenido; filtrar detiene mensajes que no superan la regla. Los válidos se procesan en la cola database y los desconocidos quedan registrados como no_enrutables. No se usa un broker externo.', P['BodyX']), PageBreak(), Paragraph('Evidencias de las pruebas', P['HeadX']), Paragraph('Las seis capturas proceden del reporte Postman CLI saneado y muestran solicitudes, respuestas JSON, códigos HTTP y trazas correlacionadas. En la secuencia se verificó que los tres eventos válidos entraron en la cola, el worker procesó creación, actualización y cancelación y la cola terminó vacía.', P['BodyX'])]
+for index, label in enumerate(['Creación', 'Actualización', 'Cancelación', 'Tipo desconocido', 'Prioridad baja filtrada', 'Campo obligatorio ausente', 'Cola y consumidor'], start=1):
     if index > 1:
         story.append(PageBreak())
     story.append(Paragraph(f'Caso {index:02d} · {label}', P['HeadX']))
-    image_path = BASE / 'evidencias' / 'postman' / f'{index:02d}-captura.png'
+    image_name = '07-cola-worker.png' if index == 7 else f'{index:02d}-captura.png'
+    image_path = BASE / 'evidencias' / 'postman' / image_name
     evidence_image = ReportLabImage(str(image_path))
-    evidence_image._restrictSize(174 * mm, 225 * mm)
+    evidence_image._restrictSize(155 * mm, 165 * mm)
     story.append(evidence_image)
 doc = SimpleDocTemplate(str(BODY), pagesize=OUT_SIZE, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=15 * mm, bottomMargin=20 * mm, title='Práctica 3.2 patrones de enrutamiento y filtrado', author='Carlos Chile')
 doc.build(story, onFirstPage=footer, onLaterPages=footer)

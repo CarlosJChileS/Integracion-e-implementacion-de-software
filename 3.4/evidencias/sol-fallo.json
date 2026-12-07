@@ -1,0 +1,21 @@
+{
+  "scenario": "POST invalid course",
+  "http_status": 422,
+  "correlation_id": "CORR-FAIL-003",
+  "request": {
+    "course_slug": "missing-course"
+  },
+  "response": {
+    "message": "The selected course slug is invalid.",
+    "errors": {
+      "course_slug": [
+        "The selected course slug is invalid."
+      ]
+    }
+  },
+  "database_after_request": {
+    "enrollments": 2,
+    "solicitud_audits": 2
+  },
+  "verification": "No event-dispatch log; automated test asserts SolicitudCreada was not dispatched for the failed creation."
+}

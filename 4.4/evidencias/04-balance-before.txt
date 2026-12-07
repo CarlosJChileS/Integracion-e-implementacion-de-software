@@ -1,0 +1,40 @@
+LABEL=balance-before
+CORRELATION=balance-before-1
+HTTP=200 TIME=0.010756{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-1"}
+
+LABEL=balance-before
+CORRELATION=balance-before-2
+HTTP=200 TIME=0.010755{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-2"}
+
+LABEL=balance-before
+CORRELATION=balance-before-3
+HTTP=200 TIME=0.012699{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-3"}
+
+LABEL=balance-before
+CORRELATION=balance-before-4
+HTTP=200 TIME=0.013104{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-4"}
+
+LABEL=balance-before
+CORRELATION=balance-before-5
+HTTP=200 TIME=0.010530{"status":"ok","instance_id":"api-8002","correlation_id":"balance-before-5"}
+
+LABEL=balance-before
+CORRELATION=balance-before-6
+HTTP=200 TIME=0.010532{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-6"}
+
+LABEL=balance-before
+CORRELATION=balance-before-7
+HTTP=200 TIME=0.011293{"status":"ok","instance_id":"api-8002","correlation_id":"balance-before-7"}
+
+LABEL=balance-before
+CORRELATION=balance-before-8
+HTTP=200 TIME=0.009306{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-8"}
+
+LABEL=balance-before
+CORRELATION=balance-before-9
+HTTP=200 TIME=0.015425{"status":"ok","instance_id":"api-8002","correlation_id":"balance-before-9"}
+
+LABEL=balance-before
+CORRELATION=balance-before-10
+HTTP=200 TIME=0.022560{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-10"}
+

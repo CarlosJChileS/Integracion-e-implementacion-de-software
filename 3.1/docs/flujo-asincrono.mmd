@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor U as Cliente / Postman
+    participant P as API Laravel (productor)
+    participant Q as SQLite jobs: cola inscripciones
+    participant C as Worker Laravel (consumidor)
+    participant D as SQLite: inscripciones
+    U->>P: POST /api/enrollment-events + X-Correlation-ID
+    P->>P: Valida, filtra y selecciona consumidor
+    P->>Q: Encola job (message_id, correlation_id, payload)
+    P-->>U: 202 Accepted (recibido; correlation_id)
+    C->>Q: Reserva job pendiente
+    C->>D: Ejecuta operación del dominio
+    D-->>C: Operación confirmada
+    C->>C: Log processed; job ack
+    Note over P,C: correlation_id enlaza logs de productor y consumidor

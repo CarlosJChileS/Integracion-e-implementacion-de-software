@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RouteEnrollmentEventRequest;
-use App\Services\EnrollmentEvents\EnrollmentEventConsumer;
+use App\Jobs\ProcessEnrollmentEvent;
 use App\Services\EnrollmentEvents\EnrollmentEventFilter;
 use App\Services\EnrollmentEvents\EnrollmentEventRouter;
 use Illuminate\Http\JsonResponse;
@@ -17,7 +17,6 @@ class EnrollmentEventController extends Controller
         RouteEnrollmentEventRequest $request,
         EnrollmentEventRouter $router,
         EnrollmentEventFilter $filter,
-        EnrollmentEventConsumer $consumer,
     ): JsonResponse {
         $message = $request->validated();
         $message['correlation_id'] = $request->header('X-Correlation-ID') ?: (string) Str::uuid();
@@ -59,18 +58,27 @@ class EnrollmentEventController extends Controller
             ], 202)->header('X-Correlation-ID', $message['correlation_id']);
         }
 
-        $effect = $consumer->consume(
-            $destination,
-            (string) $request->user()->getAuthIdentifier(),
-            $message,
-        );
+        $message['message_id'] = (string) Str::uuid();
+        $message['occurred_at'] = now()->toIso8601String();
+        $message['user_id'] = (string) $request->user()->getAuthIdentifier();
+        $message['destination'] = $destination;
+
+        Log::info('message_producer.queued', [
+            'message_id' => $message['message_id'],
+            'correlation_id' => $message['correlation_id'],
+            'queue' => 'inscripciones',
+            'status' => 'queued',
+        ]);
+
+        ProcessEnrollmentEvent::dispatch($message)->onQueue('inscripciones');
 
         return response()->json([
             'destination' => $destination,
-            'status' => 'consumido',
+            'status' => 'recibido',
+            'message_id' => $message['message_id'],
             'event_id' => $message['id'],
             'correlation_id' => $message['correlation_id'],
-            'effect' => $effect,
-        ], 200)->header('X-Correlation-ID', $message['correlation_id']);
+            'queue' => 'inscripciones',
+        ], 202)->header('X-Correlation-ID', $message['correlation_id']);
     }
 }

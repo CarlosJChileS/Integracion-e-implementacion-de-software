@@ -1,0 +1,36 @@
+{
+  "fecha_ejecucion": "2026-12-01",
+  "entorno": "Laravel 13.42.0 + SQLite local de demostración",
+  "tipo_ejecucion": "servicio de aplicación en PHP CLI; listeners síncronos registrados en Laravel",
+  "solicitudes": [
+    {
+      "etiqueta": "SOL-001",
+      "solicitud_id": "01a2348d-68d7-761c-be4d-a1a1daa9a114",
+      "curso": "prompting-para-docentes",
+      "correlation_id": "CORR-IS803-001",
+      "fila_persistida_antes_de_publicar": true,
+      "reacciones": [
+        {"consumidor": "RegistrarAuditoria", "efecto": "fila en solicitud_audits y log solicitud.auditoria_registrada", "verificado": true},
+        {"consumidor": "NotificarResponsable", "efecto": "log solicitud.notificacion_simulada a responsable@demo.local", "verificado": true}
+      ]
+    },
+    {
+      "etiqueta": "SOL-002",
+      "solicitud_id": "01a2348d-6913-789b-87a2-3f12e9b4c71d",
+      "curso": "notebooklm-en-el-aula",
+      "correlation_id": "CORR-IS803-002",
+      "fila_persistida_antes_de_publicar": true,
+      "reacciones": [
+        {"consumidor": "RegistrarAuditoria", "efecto": "fila en solicitud_audits y log solicitud.auditoria_registrada", "verificado": true},
+        {"consumidor": "NotificarResponsable", "efecto": "log solicitud.notificacion_simulada a responsable@demo.local", "verificado": true}
+      ]
+    }
+  ],
+  "comprobacion_orden": {
+    "prueba": "tests/Feature/Practica02/SolicitudCreadaTest.php",
+    "metodo": "Event::fake; dentro de assertDispatched se consulta enrollments con el solicitud_id del evento y se exige que exista",
+    "resultado": "La fila ya existe al observar SolicitudCreada; si el evento se disparara antes de persistir, la aserción fallaría.",
+    "resultado_comando": "1 prueba aprobada, 6 aserciones"
+  },
+  "registro_listeners": "php artisan event:list --event=SolicitudCreada mostró RegistrarAuditoria y NotificarResponsable"
+}

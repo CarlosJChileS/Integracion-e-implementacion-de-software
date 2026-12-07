@@ -19,7 +19,7 @@
       ]
     }
   },
-  "correlation_id": "practica-32-final-06",
+  "correlation_id": "practica-32-run-20261120-final-caso-06",
   "resultado_assertion_postman": [
     {
       "name": "HTTP 422 con campo faltante",
@@ -29,5 +29,5 @@
   "efecto_consumidor": null,
   "trazas_servidor": [],
   "verificacion": "OK",
-  "origen": "Postman CLI 1.90.0 contra Laravel local y SQLite; token eliminado del artefacto."
+  "origen": "Postman CLI contra Laravel local y SQLite; Authorization redactado."
 }

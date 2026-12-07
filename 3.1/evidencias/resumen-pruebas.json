@@ -1,0 +1,28 @@
+{
+  "tool": "Postman CLI 1.90.0",
+  "collection": "Práctica 3.1 Comunicación asíncrona ILIA",
+  "executed_requests": 4,
+  "failed_requests": 0,
+  "assertions_passed": 4,
+  "assertions_failed": 0,
+  "average_response_ms": 49,
+  "min_response_ms": 38,
+  "max_response_ms": 83,
+  "token_included": false,
+  "correlations": [
+    "async-31-01",
+    "async-31-02",
+    "async-31-offline",
+    "async-31-invalid"
+  ],
+  "valid_messages_accepted": 3,
+  "queue_pending_observed": 3,
+  "jobs_processed_after_worker_resumed": 3,
+  "queue_after_worker_resumed": 0,
+  "failed_jobs": 0,
+  "valid_messages_average_response_ms": 53.33,
+  "synchronous_action_ms": 12.66,
+  "average_worker_job_ms": 29.53,
+  "queue_driver": "Laravel database queue on isolated SQLite",
+  "rabbitmq_available": false
+}

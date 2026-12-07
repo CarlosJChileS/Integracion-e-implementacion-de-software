@@ -1,0 +1,2 @@
+Comando: docker run --rm is803-practica-4-3-backend sh -lc 'test ! -e /var/www/html/.env && test ! -e /var/www/html/4.3/.env && echo NO_ENV_IN_IMAGE'
+Resultado: NO_ENV_IN_IMAGE

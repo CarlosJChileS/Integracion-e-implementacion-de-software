@@ -1,0 +1,13 @@
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"balance-before-03","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"balance-before-05","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"balance-before-07","timestamp":"2026-12-05T22:52:19+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"balance-before-09","timestamp":"2026-12-05T22:52:19+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-health-1","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-health-2","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-health-3","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-ready-1","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/ready","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-ready-2","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/ready","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-ready-3","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/ready","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-01","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-02","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-04","timestamp":"2026-12-05T22:52:18+00:00","path":"/api/health","instance_id":"api-8001","status":200}

@@ -1,0 +1,30 @@
+CORRELATION=balance-restored-1
+HTTP=200 TIME=0.007486{"status":"ok","instance_id":"api-8001","correlation_id":"balance-restored-1"}
+
+CORRELATION=balance-restored-2
+HTTP=200 TIME=0.007823{"status":"ok","instance_id":"api-8002","correlation_id":"balance-restored-2"}
+
+CORRELATION=balance-restored-3
+HTTP=200 TIME=0.007961{"status":"ok","instance_id":"api-8002","correlation_id":"balance-restored-3"}
+
+CORRELATION=balance-restored-4
+HTTP=200 TIME=0.007305{"status":"ok","instance_id":"api-8001","correlation_id":"balance-restored-4"}
+
+CORRELATION=balance-restored-5
+HTTP=200 TIME=0.008256{"status":"ok","instance_id":"api-8002","correlation_id":"balance-restored-5"}
+
+CORRELATION=balance-restored-6
+HTTP=200 TIME=0.008840{"status":"ok","instance_id":"api-8001","correlation_id":"balance-restored-6"}
+
+CORRELATION=balance-restored-7
+HTTP=200 TIME=0.008237{"status":"ok","instance_id":"api-8002","correlation_id":"balance-restored-7"}
+
+CORRELATION=balance-restored-8
+HTTP=200 TIME=0.008769{"status":"ok","instance_id":"api-8001","correlation_id":"balance-restored-8"}
+
+CORRELATION=balance-restored-9
+HTTP=200 TIME=0.009218{"status":"ok","instance_id":"api-8002","correlation_id":"balance-restored-9"}
+
+CORRELATION=balance-restored-10
+HTTP=200 TIME=0.007790{"status":"ok","instance_id":"api-8001","correlation_id":"balance-restored-10"}
+

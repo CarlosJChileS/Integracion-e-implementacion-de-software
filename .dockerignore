@@ -1,0 +1,32 @@
+# No enviar secretos, configuración local ni credenciales al daemon Docker.
+**/.env
+**/.env.*
+**/*secret*
+**/*credential*
+**/auth.json
+
+# Excluir artefactos locales y carpetas que no se usan para construir la API.
+.git
+.gitignore
+vendor
+node_modules
+database/*.sqlite
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+4.1
+1.*
+2.*
+3.*
+docs
+tests
+Integracion-e-implementacion-de-software
+*.log
+.phpunit.result.cache
+bootstrap/cache/*.php
+# Informe, evidencias y archivos de la práctica no se incluyen en la imagen Laravel.
+4.3/*.pdf
+4.3/evidencias/
+4.4/*.pdf
+4.4/evidencias/

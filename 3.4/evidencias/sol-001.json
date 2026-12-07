@@ -1,0 +1,15 @@
+{
+  "solicitud": "SOL-001",
+  "http_status": 201,
+  "solicitud_id": "01a23763-c9ab-7c9f-b99d-9def4cb01f29",
+  "correlation_id": "CORR-IS803-001",
+  "response": {
+    "data": {
+      "id": "01a23763-c9ab-7c9f-b99d-9def4cb01f29",
+      "course_id": "01a23763-6aa2-7fe7-bac8-684a808c760a",
+      "enrolled_at": "2026-12-02T15:33:36Z",
+      "cohort_id": null
+    }
+  },
+  "database_check": "The solicitud row exists and has exactly one matching audit row."
+}

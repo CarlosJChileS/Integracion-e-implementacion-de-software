@@ -1,0 +1,5 @@
+NAME                IMAGE                          COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+is803-44-api-8001   is803-practica-4-4-api:local   "docker-php-entrypoi…"   api1       About a minute ago   Up About a minute (healthy)   127.0.0.1:8001->8000/tcp
+is803-44-api-8002   is803-practica-4-4-api:local   "docker-php-entrypoi…"   api2       About a minute ago   Up About a minute (healthy)   127.0.0.1:8002->8000/tcp
+is803-44-nginx      nginx:alpine                   "/docker-entrypoint.…"   nginx      About a minute ago   Up About a minute (healthy)   127.0.0.1:18090->8080/tcp
+is803-44-postgres   postgres:16-alpine             "docker-entrypoint.s…"   database   About a minute ago   Exited (0) 6 seconds ago      

@@ -2,11 +2,13 @@
 
 namespace Tests\Feature\Practica33\Orchestration;
 
+use App\Models\User;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class SolicitudSummaryTest extends TestCase
@@ -18,6 +20,7 @@ class SolicitudSummaryTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Sanctum::actingAs(new User, ['practica24:summary:read']);
 
         config([
             'services.practica33.users_url' => self::USERS_URL,

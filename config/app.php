@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    // Identifica qué réplica atendió una petición en el laboratorio 4.4.
+    'instance_id' => env('INSTANCE_ID', 'local'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

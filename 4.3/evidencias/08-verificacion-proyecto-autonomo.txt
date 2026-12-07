@@ -1,0 +1,15 @@
+Práctica 4.3: comprobación tras cambiar el contexto Docker a ./proyecto.
+
+docker compose up -d --build --wait --force-recreate
+Resultado: cliente, proxy, backend, PostgreSQL y servidor de archivos en ejecución; los servicios con healthcheck aparecen healthy.
+docker compose exec -T proxy nginx -t
+Resultado: syntax is ok; test is successful.
+
+GET http://127.0.0.1:8088/api/health -> HTTP 200.
+GET desde cliente a http://proxy:8080/api/health -> HTTP 200.
+GET desde cliente a http://proxy:8080/files/README.txt -> HTTP 200.
+GET desde cliente a http://proxy:8080/not-allowed -> HTTP 404.
+Desde el cliente, backend:8000 y database:5432 no resolvieron por DNS compartido; curl reportó HTTP 000 / resolución agotada en 2 s.
+Test-NetConnection 127.0.0.1 -Port 5432 -> False. PostgreSQL aparece como 5432/tcp sin publicación al host.
+
+El contexto Docker se limita a 4.3/proyecto; no carga el código Laravel compartido de la raíz.

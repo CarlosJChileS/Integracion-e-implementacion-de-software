@@ -1,0 +1,62 @@
+is803-44-api-8001  | 
+is803-44-api-8001  |    INFO  Server running on [http://0.0.0.0:8000].  
+is803-44-api-8001  | 
+is803-44-api-8001  |   Press Ctrl+C to stop the server
+is803-44-api-8001  | 
+is803-44-api-8002  | 
+is803-44-api-8002  |    INFO  Server running on [http://0.0.0.0:8000].  
+is803-44-api-8002  | 
+is803-44-api-8002  |   Press Ctrl+C to stop the server
+is803-44-api-8002  | 
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"848b0afc-30ef-47a5-9e4c-d04bc7b2d207","timestamp":"2026-12-05T22:58:54+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8002  |   2026-12-05 22:58:54 /api/health ................................ ~ 500.52ms
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"eb44094d-e4c2-4805-a1c8-3870bc716fba","timestamp":"2026-12-05T22:58:57+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8002  |   2026-12-05 22:58:57 /api/health .................................. ~ 0.10ms
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"0e3972b5-0ea7-416a-85b7-f59426ebc954","timestamp":"2026-12-05T22:59:00+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"a860f7d3-b524-4c8a-8a0c-d90af967c992","timestamp":"2026-12-05T22:58:54+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8002  |   2026-12-05 22:59:00 /api/health .................................. ~ 0.14ms
+is803-44-api-8001  |   2026-12-05 22:58:54 /api/health ................................ ~ 500.57ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"5ebbe08b-de58-4476-8205-4e298482258e","timestamp":"2026-12-05T22:58:57+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:58:57 /api/health .................................. ~ 0.14ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"6fa09d66-eaca-423c-b10e-7030844dd0ee","timestamp":"2026-12-05T22:59:00+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:00 /api/health .................................. ~ 0.20ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"b38c7fef-c3cf-4c2c-aa64-dd3ed8c78bd5","timestamp":"2026-12-05T22:59:03+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:03 /api/health .................................. ~ 0.13ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"2000c510-aaaf-4520-891a-eb3db1a6a66d","timestamp":"2026-12-05T22:59:06+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:06 /api/health .................................. ~ 0.32ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"30b367cf-b50a-428f-8780-bfa808ec651d","timestamp":"2026-12-05T22:59:09+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"d81cc69c-24c8-42ad-9b7c-5df006c84ae1","timestamp":"2026-12-05T22:59:03+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8002  |   2026-12-05 22:59:03 /api/health .................................. ~ 0.14ms
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"fe1f4cde-c55c-40b9-83b2-213a0116882c","timestamp":"2026-12-05T22:59:06+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8002  |   2026-12-05 22:59:06 /api/health .................................. ~ 0.11ms
+is803-44-api-8001  |   2026-12-05 22:59:09 /api/health .................................. ~ 0.21ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-health-1","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/health .................................. ~ 0.21ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-health-2","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/health .................................. ~ 0.15ms
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"505675b3-82f4-452b-8e41-f32d25f4b894","timestamp":"2026-12-05T22:59:09+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8002  |   2026-12-05 22:59:09 /api/health .................................. ~ 0.14ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-health-3","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/health .................................. ~ 0.17ms
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"balance-before-5","timestamp":"2026-12-05T22:59:11+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-ready-1","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/ready","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/ready ................................... ~ 0.05ms
+is803-44-api-8002  |   2026-12-05 22:59:11 /api/health .................................. ~ 0.18ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-ready-2","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/ready","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/ready ................................... ~ 0.02ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"normal-ready-3","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/ready","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/ready ................................... ~ 0.07ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-1","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/health .................................. ~ 0.04ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-2","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/health .................................. ~ 0.21ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-3","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/health .................................. ~ 0.11ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-4","timestamp":"2026-12-05T22:59:10+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:10 /api/health .................................. ~ 0.10ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-6","timestamp":"2026-12-05T22:59:11+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:11 /api/health .................................. ~ 0.07ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-8","timestamp":"2026-12-05T22:59:11+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:11 /api/health .................................. ~ 0.09ms
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"balance-before-10","timestamp":"2026-12-05T22:59:11+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   2026-12-05 22:59:11 /api/health .................................. ~ 0.09ms

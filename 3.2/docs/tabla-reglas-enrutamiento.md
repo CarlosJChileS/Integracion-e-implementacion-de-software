@@ -2,7 +2,7 @@
 
 | Condición | Destino / decisión | Justificación |
 |---|---|---|
-| `priority = baja` (cualquier tipo válido) | `filtrados`; HTTP 200, no se invoca el router ni un consumidor | La prioridad baja no cumple la admisión de negocio; se deja traza `message_filter.rejected`. |
+| `priority = baja` (cualquier tipo válido) | `filtrados`; HTTP 200, no se invoca el router ni se publica un job | La prioridad baja no cumple la admisión de negocio; se deja traza `message_filter.rejected`. |
 | `type = enrollment.created`, con prioridad `normal` o `alta` | `inscripciones` → `EnrollmentCreatedConsumer` | Crea la inscripción del usuario autenticado al curso indicado. |
 | `type = enrollment.updated`, con prioridad `normal` o `alta` | `actualizaciones` → `EnrollmentUpdatedConsumer` | Actualiza el curso de una inscripción propia del usuario autenticado. |
 | `type = enrollment.cancelled`, con prioridad `normal` o `alta` | `cancelaciones` → `EnrollmentCancelledConsumer` | Cancela únicamente una inscripción propia del usuario autenticado. |

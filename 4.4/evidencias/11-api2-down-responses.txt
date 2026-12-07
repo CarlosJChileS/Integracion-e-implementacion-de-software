@@ -1,0 +1,7 @@
+Instancia api-8002 detenida con docker compose stop api2.
+
+CORRELATION=balance-api2-down-1
+HTTP=200 TIME=0.007
+{"status":"ok","instance_id":"api-8001","correlation_id":"balance-api2-down-1"}
+
+NGINX access log para la misma correlación: status=200 upstream_addr=172.23.0.3:8000 upstream_status=200. La instancia api-8001 atendió la solicitud.

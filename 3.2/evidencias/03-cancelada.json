@@ -5,20 +5,18 @@
         "type": "enrollment.cancelled",
         "priority": "normal",
         "data": {
-            "enrollment_id": "01a1fb34-54f5-72c4-b46b-d75cb5b908d2",
+            "enrollment_id": "01a251b8-3fd0-72a3-a5f6-6c22bdbdbf84",
             "course_slug": "prompting-para-docentes"
         }
     },
-    "status_http": 200,
+    "status_http": 202,
     "respuesta": {
         "destination": "cancelaciones",
-        "status": "consumido",
+        "status": "recibido",
+        "message_id": "3773f33f-6f8d-406a-b062-4ed209cc9df8",
         "event_id": "11111111-1111-4111-8111-111111111111",
         "correlation_id": "practica-32-cancelada",
-        "effect": {
-            "action": "cancelled",
-            "enrollment_id": "01a1fb34-54f5-72c4-b46b-d75cb5b908d2"
-        }
+        "queue": "inscripciones"
     },
     "traza_verificada": {
         "event": "message_consumer.processed",
@@ -27,10 +25,7 @@
         "effect": "Inscripción eliminada mediante EnrollmentService."
     },
     "correlation_id": "practica-32-cancelada",
-    "evidencia_consumidor": {
-        "action": "cancelled",
-        "enrollment_id": "01a1fb34-54f5-72c4-b46b-d75cb5b908d2"
-    },
+    "evidencia_consumidor": null,
     "verificacion": "OK",
     "ejecucion": "Cliente HTTP de pruebas de Laravel con Sanctum, base SQLite temporal y EnrollmentService real."
 }

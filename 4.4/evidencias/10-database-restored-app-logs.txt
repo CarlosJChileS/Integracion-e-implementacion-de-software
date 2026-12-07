@@ -1,0 +1,6 @@
+is803-44-api-8001 | correlation_id=db-restored-health-2 path=/api/health instance_id=api-8001 status=200
+is803-44-api-8001 | correlation_id=db-restored-ready-1 path=/api/ready instance_id=api-8001 status=200
+is803-44-api-8002 | correlation_id=db-restored-health-1 path=/api/health instance_id=api-8002 status=200
+is803-44-api-8002 | correlation_id=db-restored-ready-2 path=/api/ready instance_id=api-8002 status=200
+
+Las seis respuestas HTTP completas aparecen en 09-database-restored-responses.txt; las llamadas de readiness tras restauración devolvieron 200.

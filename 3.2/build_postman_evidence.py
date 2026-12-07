@@ -6,7 +6,6 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-import yaml
 from PIL import Image, ImageDraw, ImageFont
 
 
@@ -99,35 +98,45 @@ def draw_capture(record: dict[str, object], target: Path) -> None:
 
 def main() -> None:
     if len(sys.argv) != 4:
-        raise SystemExit('usage: python build_postman_evidence.py EXECUTIONS.yaml LARAVEL.log OUTPUT_DIR')
+        raise SystemExit('usage: python build_postman_evidence.py POSTMAN_RUN.json LARAVEL.log OUTPUT_DIR')
 
     execution_path, log_path, output_dir = map(Path, sys.argv[1:])
     output_dir.mkdir(parents=True, exist_ok=True)
-    documents = list(yaml.safe_load_all(execution_path.read_text(encoding='utf-8')))
-    runs = [document for document in documents if isinstance(document, dict) and 'item' in document]
-    started_at = datetime.fromisoformat(documents[0]['generatedAt'].replace('Z', '+00:00')).replace(tzinfo=None, microsecond=0)
+    export = json.loads(execution_path.read_text(encoding='utf-8-sig'))
+    runs = export['run']['executions']
+    started_at = datetime.fromtimestamp(export['run']['meta']['started'] / 1000).replace(microsecond=0)
     logs = [entry for entry in log_entries(log_path) if datetime.fromisoformat(str(entry['timestamp'])) >= started_at]
     results = []
     clean_trace_lines = []
 
     for index, run in enumerate(runs, start=1):
-        item = run['item']
-        request = run['request']
+        request = run.get('requestExecuted', run.get('request', {}))
         response = run['response']
-        body = request.get('body', {}).get('raw', '{}')
-        request_body = json.loads(body)
-        response_body = json.loads(response['body'])
+        request_body = json.loads(request.get('body', {}).get('raw', '{}'))
+        stream = response.get('stream', {})
+        response_text = bytes(stream.get('data', [])).decode('utf-8') if isinstance(stream, dict) and 'data' in stream else ''
+        response_body = json.loads(response_text or response.get('body', {}).get('raw', '{}'))
         correlation_id = next(
-            (header['value'] for header in response.get('headers', []) if header.get('key', '').lower() == 'x-correlation-id'),
+            (header['value'] for header in response.get('headers', response.get('header', [])) if header.get('key', '').lower() == 'x-correlation-id'),
             next(
-                (header['value'] for header in request.get('headers', []) if header.get('key', '').lower() == 'x-correlation-id'),
+                (header['value'] for header in request.get('headers', request.get('header', [])) if header.get('key', '').lower() == 'x-correlation-id'),
                 response_body.get('correlation_id'),
             ),
         )
-        traces = [entry for entry in logs if entry['context'].get('correlation_id') == correlation_id]
+        message_id = response_body.get('message_id')
+        request_event_id = request_body.get('id')
+        traces = [
+            entry for entry in logs
+            if entry['context'].get('correlation_id') == correlation_id
+            and (
+                (message_id and entry['context'].get('message_id') == message_id)
+                or (not message_id and request_event_id and entry['context'].get('event_id') == request_event_id)
+                or (not message_id and not request_event_id)
+            )
+        ]
         tests = run.get('tests', [])
         passed = bool(tests) and all(test.get('status') == 'passed' for test in tests)
-        case = item['name']
+        case = run.get('requestExecuted', {}).get('name', run.get('item', {}).get('name', f'Caso {index:02d}'))
         record: dict[str, object] = {
             'caso': case,
             'metodo': request['method'],
@@ -140,7 +149,7 @@ def main() -> None:
             'efecto_consumidor': response_body.get('effect'),
             'trazas_servidor': [{key: entry[key] for key in ('timestamp', 'level', 'event', 'context')} for entry in traces],
             'verificacion': 'OK' if passed else 'REVISAR',
-            'origen': 'Postman CLI 1.90.0 contra Laravel local y SQLite; token eliminado del artefacto.',
+            'origen': 'Postman CLI contra Laravel local y SQLite; Authorization redactado.',
         }
         results.append(record)
         slug = f'{index:02d}'

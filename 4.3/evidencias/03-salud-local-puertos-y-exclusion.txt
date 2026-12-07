@@ -1,0 +1,28 @@
+Comprobaciones locales y de exposición
+Fecha: 2026-12-05 13:32:25 -05:00
+
+Comando local previo: curl.exe -i http://127.0.0.1:8000/api/health
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.0
+Cache-Control: no-cache, private
+Date: Sat, 05 Dec 2026 18:32:21 GMT
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+
+{"status":"ok"}
+
+Comando anfitrión: Test-NetConnection 127.0.0.1 -Port 5432 -InformationLevel Quiet
+Resultado TcpTestSucceeded: False
+
+Verificación: docker run --rm is803-practica-4-3-backend ...
+NO_ENV_IN_IMAGE
+
+Comando: docker compose ps
+NAME             IMAGE                        COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+is803-archivos   nginx:alpine                 "/docker-entrypoint.…"   archivos   About a minute ago   Up About a minute (healthy)   80/tcp
+is803-backend    is803-practica-4-3-backend   "docker-php-entrypoi…"   backend    About a minute ago   Up About a minute (healthy)   8000/tcp
+is803-cliente    curlimages/curl:8.12.1       "/entrypoint.sh sh -…"   cliente    About a minute ago   Up About a minute             
+is803-postgres   postgres:16-alpine           "docker-entrypoint.s…"   database   About a minute ago   Up About a minute (healthy)   5432/tcp
+is803-proxy      nginx:alpine                 "/docker-entrypoint.…"   proxy      About a minute ago   Up About a minute (healthy)   0.0.0.0:8088->8080/tcp, [::]:8088->8080/tcp

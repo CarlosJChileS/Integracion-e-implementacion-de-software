@@ -1,0 +1,2 @@
+Comando: docker compose down
+Resultado: contenedores y redes del laboratorio detenidos; volumen de PostgreSQL conservado (no se usó -v).

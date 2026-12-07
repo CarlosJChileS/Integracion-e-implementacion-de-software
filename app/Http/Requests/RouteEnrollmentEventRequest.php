@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class RouteEnrollmentEventRequest extends FormRequest
 {
@@ -23,7 +24,12 @@ class RouteEnrollmentEventRequest extends FormRequest
             'type' => ['required', 'string', 'max:80'],
             'priority' => ['required', 'string', 'in:baja,normal,alta'],
             'data' => ['required', 'array'],
-            'data.enrollment_id' => [$requiresEnrollment ? 'required' : 'sometimes', 'nullable', 'uuid'],
+            'data.enrollment_id' => [
+                $requiresEnrollment ? 'required' : 'sometimes',
+                'nullable',
+                'uuid',
+                Rule::when($type === 'enrollment.updated', ['exists:enrollments,id']),
+            ],
             'data.course_slug' => array_values(array_filter([
                 $requiresCourse ? 'required' : 'sometimes',
                 'nullable', 'string', 'max:160', $requiresCourse ? 'exists:courses,slug' : null,

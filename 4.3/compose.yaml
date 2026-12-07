@@ -1,0 +1,93 @@
+name: is803-practica-4-3
+services:
+  cliente:
+    image: curlimages/curl:8.12.1
+    container_name: is803-cliente
+    command: ["sh", "-c", "sleep infinity"]
+    depends_on:
+      proxy:
+        condition: service_healthy
+    networks:
+      - borde
+
+  proxy:
+    image: nginx:alpine
+    container_name: is803-proxy
+    ports:
+      - "8088:8080"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+      archivos:
+        condition: service_healthy
+    networks:
+      - borde
+      - privado
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/_proxy_health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    build:
+      context: ./proyecto
+      dockerfile: Dockerfile
+    container_name: is803-backend
+    env_file:
+      - .env
+    expose:
+      - "8000"
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - privado
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/api/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  database:
+    image: postgres:16-alpine
+    container_name: is803-postgres
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - privado
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U is803_app -d is803_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    # Sin ports: PostgreSQL solo es accesible en la red interna privada.
+
+  archivos:
+    image: nginx:alpine
+    container_name: is803-archivos
+    volumes:
+      - ./files:/usr/share/nginx/html:ro
+    expose:
+      - "80"
+    networks:
+      - privado
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/README.txt"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:
+
+networks:
+  borde:
+    name: is803-43-borde
+  privado:
+    name: is803-43-privado
+    internal: true

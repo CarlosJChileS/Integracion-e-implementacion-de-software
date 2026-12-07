@@ -1,0 +1,8 @@
+{
+  "url": "http://127.0.0.1:8000/api/health",
+  "status_code": 200,
+  "body": {
+    "status": "ok"
+  },
+  "observed_at": "2026-12-02 10:59:51 -05:00"
+}

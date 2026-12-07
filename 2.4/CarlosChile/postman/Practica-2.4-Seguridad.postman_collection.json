@@ -1,0 +1,51 @@
+{
+  "info": {
+    "name": "Práctica 2.4 - Seguridad ILIA (Carlos Chile)",
+    "description": "Pruebas de autenticación y autorización. Define demo_token como variable local ficticia; nunca exportes tokens reales.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "authorized_token", "value": "" },
+    { "key": "unauthorized_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "P1 - Usuario autorizado (200)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{authorized_token}}" }, { "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/resumen-solicitud/101"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200 permitido', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "P2 - Sin autenticación (401)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/resumen-solicitud/101"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 401 sin token', () => pm.response.to.have.status(401));"] } }]
+    },
+    {
+      "name": "P3 - Token sin permiso (403)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{unauthorized_token}}" }, { "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/resumen-solicitud/101",
+        "description": "Usa unauthorized_token generado por php artisan practica24:prepare-demo; su ability no incluye practica24:summary:read."
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 403 sin ability', () => pm.response.to.have.status(403));"] } }]
+    },
+    {
+      "name": "P4 - Inscripciones sin autenticación (401)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": "{{base_url}}/api/enrollments"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 401 sin token', () => pm.response.to.have.status(401));"] } }]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+CORRELATION=db-restored-health-1
+HTTP=200 TIME=0.007262{"status":"ok","instance_id":"api-8002","correlation_id":"db-restored-health-1"}
+
+CORRELATION=db-restored-health-2
+HTTP=200 TIME=0.007188{"status":"ok","instance_id":"api-8001","correlation_id":"db-restored-health-2"}
+
+CORRELATION=db-restored-health-3
+HTTP=200 TIME=0.008376{"status":"ok","instance_id":"api-8002","correlation_id":"db-restored-health-3"}
+
+CORRELATION=db-restored-ready-1
+HTTP=200 TIME=0.014165{"ready":true,"instance_id":"api-8001","correlation_id":"db-restored-ready-1"}
+
+CORRELATION=db-restored-ready-2
+HTTP=200 TIME=0.016434{"ready":true,"instance_id":"api-8002","correlation_id":"db-restored-ready-2"}
+
+CORRELATION=db-restored-ready-3
+HTTP=200 TIME=0.015550{"ready":true,"instance_id":"api-8001","correlation_id":"db-restored-ready-3"}
+

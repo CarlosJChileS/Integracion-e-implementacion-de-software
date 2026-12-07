@@ -4,12 +4,14 @@ namespace App\Services;
 
 use App\Data\Enrollment\EnrollCourseData;
 use App\Data\Enrollment\UpdateEnrollmentData;
+use App\Events\SolicitudCreada;
 use App\Models\Cohort;
 use App\Models\Course;
 use App\Models\Enrollment;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class EnrollmentService
@@ -22,20 +24,33 @@ class EnrollmentService
             ->paginate(15);
     }
 
-    public function createForUser(string $userId, EnrollCourseData $data): Enrollment
+    public function createForUser(string $userId, EnrollCourseData $data, ?string $correlationId = null): Enrollment
     {
         $course = Course::query()->where('slug', $data->courseSlug)->firstOrFail();
         $cohort = $data->cohortCode === null
             ? null
             : Cohort::query()->where('code', $data->cohortCode)->firstOrFail();
 
-        return Enrollment::query()->firstOrCreate(
+        $created = false;
+        $enrollment = Enrollment::query()->firstOrCreate(
             [
                 'user_id' => $userId,
                 'course_id' => $course->id,
             ],
             ['cohort_id' => $cohort?->id, 'enrolled_at' => now()],
         );
+
+        $created = $enrollment->wasRecentlyCreated;
+
+        if ($created) {
+            event(new SolicitudCreada(
+                solicitudId: (string) $enrollment->getKey(),
+                fecha: $enrollment->enrolled_at->toISOString(),
+                correlationId: $correlationId ?? (string) Str::uuid(),
+            ));
+        }
+
+        return $enrollment;
     }
 
     public function findForUser(string $userId, string $enrollmentId): Enrollment

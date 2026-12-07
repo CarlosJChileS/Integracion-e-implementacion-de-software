@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Log;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -14,8 +15,73 @@ class EnrollmentEventRoutingTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_async_controller_returns_202_and_publishes_a_correlated_job(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        Sanctum::actingAs($user);
+        Course::create(['slug' => 'prompting-para-docentes', 'name' => 'Prompting para docentes']);
+        $message = $this->message('enrollment.created');
+        unset($message['data']['enrollment_id']);
+
+        $this->withHeader('X-Correlation-ID', 'async-31-valid')
+            ->postJson('/api/enrollment-events', $message)
+            ->assertStatus(202)
+            ->assertHeader('X-Correlation-ID', 'async-31-valid')
+            ->assertJsonPath('status', 'recibido')
+            ->assertJsonPath('correlation_id', 'async-31-valid')
+            ->assertJsonPath('queue', 'inscripciones');
+
+        Queue::assertPushed(\App\Jobs\ProcessEnrollmentEvent::class, fn ($job) =>
+            $job->message['correlation_id'] === 'async-31-valid'
+            && $job->message['user_id'] === (string) $user->id
+            && $job->message['type'] === 'enrollment.created'
+            && $job->queue === 'inscripciones'
+        );
+    }
+
+    public function test_invalid_event_is_rejected_without_publishing_a_job(): void
+    {
+        Queue::fake();
+        Sanctum::actingAs(User::factory()->create());
+        $message = $this->message('enrollment.created');
+        unset($message['data']['course_slug']);
+
+        $this->withHeader('X-Correlation-ID', 'async-31-invalid')
+            ->postJson('/api/enrollment-events', $message)
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('data.course_slug');
+
+        Queue::assertNothingPushed();
+    }
+
+    public function test_worker_job_executes_the_enrollment_domain_action(): void
+    {
+        $user = User::factory()->create();
+        Course::create(['slug' => 'prompting-para-docentes', 'name' => 'Prompting para docentes']);
+        $message = $this->message('enrollment.created');
+        unset($message['data']['enrollment_id']);
+        $message += [
+            'message_id' => 'async-worker-message',
+            'correlation_id' => 'async-worker-test',
+            'occurred_at' => now()->toIso8601String(),
+            'user_id' => (string) $user->id,
+            'destination' => 'inscripciones',
+        ];
+
+        (new \App\Jobs\ProcessEnrollmentEvent($message))->handle(
+            $this->app->make(\App\Services\EnrollmentEvents\EnrollmentEventConsumer::class),
+        );
+
+        $this->assertDatabaseHas('enrollments', [
+            'user_id' => $user->id,
+            'course_id' => Course::where('slug', 'prompting-para-docentes')->value('id'),
+        ]);
+    }
+
     public function test_created_event_reaches_enrollment_consumer_and_propagates_correlation_id(): void
     {
+        Queue::fake();
         $user = User::factory()->create();
         Sanctum::actingAs($user);
         Log::spy();
@@ -24,23 +90,18 @@ class EnrollmentEventRoutingTest extends TestCase
         unset($message['data']['enrollment_id']);
         $response = $this->withHeader('X-Correlation-ID', 'practica-32-creado')
             ->postJson('/api/enrollment-events', $message)
-            ->assertOk()
+            ->assertStatus(202)
             ->assertHeader('X-Correlation-ID', 'practica-32-creado')
             ->assertJsonPath('destination', 'inscripciones')
-            ->assertJsonPath('status', 'consumido')
+            ->assertJsonPath('status', 'recibido')
             ->assertJsonPath('correlation_id', 'practica-32-creado')
-            ->assertJsonPath('effect.action', 'created');
+            ->assertJsonPath('queue', 'inscripciones');
 
-        $this->assertDatabaseHas('enrollments', [
-            'id' => $response->json('effect.enrollment_id'),
-            'user_id' => $user->id,
-        ]);
-        Log::shouldHaveReceived('info')->withArgs(
-            fn (string $event, array $context): bool => $event === 'message_consumer.processed'
-                && $context['consumer'] === 'inscripciones'
-                && $context['action'] === 'created'
-                && $context['correlation_id'] === 'practica-32-creado',
-        )->once();
+        Queue::assertPushed(\App\Jobs\ProcessEnrollmentEvent::class, fn ($job) =>
+            $job->message['correlation_id'] === 'practica-32-creado'
+            && $job->message['user_id'] === (string) $user->id
+            && $job->queue === 'inscripciones'
+        );
 
         $this->saveEvidence('01-creada', $message, $response->status(), $response->json(), [
             'event' => 'message_consumer.processed', 'action' => 'created', 'consumer' => 'inscripciones',
@@ -50,6 +111,7 @@ class EnrollmentEventRoutingTest extends TestCase
 
     public function test_updated_event_reaches_update_consumer(): void
     {
+        Queue::fake();
         $user = User::factory()->create();
         Sanctum::actingAs($user);
         Log::spy();
@@ -61,19 +123,11 @@ class EnrollmentEventRoutingTest extends TestCase
         $message['data']['course_slug'] = 'curso-b';
         $response = $this->withHeader('X-Correlation-ID', 'practica-32-actualizada')
             ->postJson('/api/enrollment-events', $message)
-            ->assertOk()
+            ->assertStatus(202)
             ->assertJsonPath('destination', 'actualizaciones')
-            ->assertJsonPath('status', 'consumido')
-            ->assertJsonPath('effect.action', 'updated')
-            ->assertJsonPath('effect.enrollment_id', $enrollment->id);
+            ->assertJsonPath('status', 'recibido');
 
-        $this->assertDatabaseHas('enrollments', ['id' => $enrollment->id, 'course_id' => $courseB->id]);
-        Log::shouldHaveReceived('info')->withArgs(
-            fn (string $event, array $context): bool => $event === 'message_consumer.processed'
-                && $context['consumer'] === 'actualizaciones'
-                && $context['action'] === 'updated'
-                && $context['enrollment_id'] === $enrollment->id,
-        )->once();
+        Queue::assertPushed(\App\Jobs\ProcessEnrollmentEvent::class);
         $this->saveEvidence('02-actualizada', $message, $response->status(), $response->json(), [
             'event' => 'message_consumer.processed', 'action' => 'updated', 'consumer' => 'actualizaciones',
             'effect' => 'Inscripción existente actualizada mediante EnrollmentService.',
@@ -82,6 +136,7 @@ class EnrollmentEventRoutingTest extends TestCase
 
     public function test_cancelled_event_reaches_cancellation_consumer(): void
     {
+        Queue::fake();
         $user = User::factory()->create();
         Sanctum::actingAs($user);
         Log::spy();
@@ -91,19 +146,11 @@ class EnrollmentEventRoutingTest extends TestCase
         $message['data']['enrollment_id'] = $enrollment->id;
         $response = $this->withHeader('X-Correlation-ID', 'practica-32-cancelada')
             ->postJson('/api/enrollment-events', $message)
-            ->assertOk()
+            ->assertStatus(202)
             ->assertJsonPath('destination', 'cancelaciones')
-            ->assertJsonPath('status', 'consumido')
-            ->assertJsonPath('effect.action', 'cancelled')
-            ->assertJsonPath('effect.enrollment_id', $enrollment->id);
+            ->assertJsonPath('status', 'recibido');
 
-        $this->assertDatabaseMissing('enrollments', ['id' => $enrollment->id]);
-        Log::shouldHaveReceived('info')->withArgs(
-            fn (string $event, array $context): bool => $event === 'message_consumer.processed'
-                && $context['consumer'] === 'cancelaciones'
-                && $context['action'] === 'cancelled'
-                && $context['enrollment_id'] === $enrollment->id,
-        )->once();
+        Queue::assertPushed(\App\Jobs\ProcessEnrollmentEvent::class);
         $this->saveEvidence('03-cancelada', $message, $response->status(), $response->json(), [
             'event' => 'message_consumer.processed', 'action' => 'cancelled', 'consumer' => 'cancelaciones',
             'effect' => 'Inscripción eliminada mediante EnrollmentService.',

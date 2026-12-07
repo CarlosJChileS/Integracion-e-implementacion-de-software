@@ -1,0 +1,5 @@
+Las seis solicitudes correlacionadas durante la recuperación respondieron HTTP 200; los IDs se guardaron en 09-database-restored-responses.txt.
+
+Ejemplo verificado en API y NGINX:
+correlation_id=db-restored-ready-1 path=/api/ready instance_id=api-8001 status=200
+upstream_status=200 request_time=0.025

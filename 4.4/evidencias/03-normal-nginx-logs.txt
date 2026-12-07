@@ -1,0 +1,6 @@
+is803-44-nginx  | 2026-12-05T22:49:50+00:00 correlation_id=normal-health-1 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.005 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:49:51+00:00 correlation_id=normal-health-2 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.006 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:49:51+00:00 correlation_id=normal-health-3 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.007 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:49:51+00:00 correlation_id=normal-ready-1 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.019 request="GET /api/ready HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:49:51+00:00 correlation_id=normal-ready-2 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.020 request="GET /api/ready HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:49:51+00:00 correlation_id=normal-ready-3 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.024 request="GET /api/ready HTTP/1.1"

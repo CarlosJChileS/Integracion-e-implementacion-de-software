@@ -17,3 +17,24 @@
 .DS_Store
 .phpactor.json
 /auth.json
+/storage/app/private/practica24-demo.local.json
+/2.4/CarlosChile/evidencias/local-http-*.json
+/2.4/CarlosChile/evidencias/local-security-check.json
+
+/storage/app/private/practica31-demo.local.json
+/.env.docker
+/4.1/.env.docker
+# Vistas temporales de revisión; se conservan localmente, no forman parte de las entregas.
+/3.1/pdf-review*/
+/3.1/zip_verification/
+/3.1/evidencias/final-page-*.png
+/3.1/evidencias/qa-page-*.png
+/3.1/evidencias/review-page-*.png
+/3.1/evidencias/review-evidence.png
+/3.2/entrega/page-*.png
+/3.2/entrega/review-*.png
+/3.2/entrega/rendered/
+/3.2/entrega/review-async-*.png
+/cover-ref-*.png
+/docs/superpowers/plans/
+/3.4/assets/cover-reference.png

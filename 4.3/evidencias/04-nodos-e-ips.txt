@@ -1,0 +1,6 @@
+Identificación observada de los cinco contenedores (IPs dinámicas de esta ejecución):
+Container=/is803-cliente Networks=is803-43-borde=172.24.0.3 
+Container=/is803-proxy Networks=is803-43-borde=172.24.0.2 is803-43-privado=172.23.0.5 
+Container=/is803-backend Networks=is803-43-privado=172.23.0.4 
+Container=/is803-postgres Networks=is803-43-privado=172.23.0.2 
+Container=/is803-archivos Networks=is803-43-privado=172.23.0.3 

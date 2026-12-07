@@ -1,0 +1,24 @@
+LABEL=db-down-health
+CORRELATION=db-down-health-1
+HTTP=200 TIME=0.007913{"status":"ok","instance_id":"api-8002","correlation_id":"db-down-health-1"}
+
+LABEL=db-down-health
+CORRELATION=db-down-health-2
+HTTP=200 TIME=0.010661{"status":"ok","instance_id":"api-8001","correlation_id":"db-down-health-2"}
+
+LABEL=db-down-health
+CORRELATION=db-down-health-3
+HTTP=200 TIME=0.009916{"status":"ok","instance_id":"api-8002","correlation_id":"db-down-health-3"}
+
+LABEL=db-down-ready
+CORRELATION=db-down-ready-1
+HTTP=503 TIME=3.994252{"ready":false,"instance_id":"api-8001","correlation_id":"db-down-ready-1"}
+
+LABEL=db-down-ready
+CORRELATION=db-down-ready-2
+HTTP=503 TIME=3.972475{"ready":false,"instance_id":"api-8002","correlation_id":"db-down-ready-2"}
+
+LABEL=db-down-ready
+CORRELATION=db-down-ready-3
+HTTP=503 TIME=3.976108{"ready":false,"instance_id":"api-8001","correlation_id":"db-down-ready-3"}
+

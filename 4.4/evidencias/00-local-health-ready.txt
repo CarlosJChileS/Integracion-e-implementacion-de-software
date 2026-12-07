@@ -1,0 +1,28 @@
+Local Laravel API before Docker lab; both endpoints checked independently.
+curl.exe -i -H X-Correlation-ID:local-health-final http://127.0.0.1:8000/api/health
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.0
+Cache-Control: no-cache, private
+Date: Sat, 05 Dec 2026 22:52:18 GMT
+Content-Type: application/json
+X-Correlation-ID: local-health-final
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"local","correlation_id":"local-health-final"}
+HTTP=200 TIME=0.104555
+
+curl.exe -i -H X-Correlation-ID:local-ready-final http://127.0.0.1:8000/api/ready
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.0
+Cache-Control: no-cache, private
+Date: Sat, 05 Dec 2026 22:52:18 GMT
+Content-Type: application/json
+X-Correlation-ID: local-ready-final
+Access-Control-Allow-Origin: *
+
+{"ready":true,"instance_id":"local","correlation_id":"local-ready-final"}
+HTTP=200 TIME=0.023050

@@ -17,29 +17,40 @@
     "destination": "filtrados",
     "status": "filtrado",
     "reason": "La prioridad baja no supera el filtro de admisión.",
-    "correlation_id": "practica-32-final-05"
+    "correlation_id": "practica-32-run-20261120-final-caso-05"
   },
-  "correlation_id": "practica-32-final-05",
+  "correlation_id": "practica-32-run-20261120-final-caso-05",
   "resultado_assertion_postman": [
     {
-      "name": "HTTP 200 pero no ejecuta consumidor",
+      "name": "HTTP 200 y prioridad baja filtrada antes de cola",
       "status": "passed"
     }
   ],
   "efecto_consumidor": null,
   "trazas_servidor": [
     {
-      "timestamp": "2026-11-20 23:04:17",
+      "timestamp": "2026-11-20 23:39:53",
       "level": "NOTICE",
       "event": "message_filter.rejected",
       "context": {
         "event_id": "66666666-6666-4666-8666-666666666666",
-        "correlation_id": "practica-32-final-05",
+        "correlation_id": "practica-32-run-20261120-final-caso-05",
+        "type": "enrollment.created",
+        "reason": "La prioridad baja no supera el filtro de admisión."
+      }
+    },
+    {
+      "timestamp": "2026-11-20 23:40:07",
+      "level": "NOTICE",
+      "event": "message_filter.rejected",
+      "context": {
+        "event_id": "66666666-6666-4666-8666-666666666666",
+        "correlation_id": "practica-32-run-20261120-final-caso-05",
         "type": "enrollment.created",
         "reason": "La prioridad baja no supera el filtro de admisión."
       }
     }
   ],
   "verificacion": "OK",
-  "origen": "Postman CLI 1.90.0 contra Laravel local y SQLite; token eliminado del artefacto."
+  "origen": "Postman CLI contra Laravel local y SQLite; Authorization redactado."
 }

@@ -17,4 +17,4 @@
 
 ## Resumen
 
-La ruta protegida `POST /api/enrollment-events` valida el contrato, filtra prioridad baja antes del router y dirige tres tipos a consumidores Laravel que operan sobre las inscripciones reales del usuario autenticado. Se conservan trazas con `X-Correlation-ID`. No hay broker ni cola real: los destinos se representan con clases Laravel sincrónicas. Los casos de tipo desconocido, filtro y validación no modifican la base. Consulte [la guía de ejecución, reglas y componentes](README_IMPLEMENTACION.md).
+La ruta protegida `POST /api/enrollment-events` valida el contrato, filtra prioridad baja antes del router y publica los tres tipos válidos en la cola persistente Laravel `inscripciones`. El API devuelve HTTP 202 con `message_id` y `correlation_id`; el worker independiente ejecuta las operaciones de inscripción y escribe el resultado en el log. La cola usa el driver de base de datos; no requiere broker externo. Consulte [la guía de ejecución, reglas y componentes](README_IMPLEMENTACION.md).

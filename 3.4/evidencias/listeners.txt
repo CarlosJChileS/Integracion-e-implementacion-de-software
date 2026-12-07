@@ -1,0 +1,5 @@
+
+ App\Events\SolicitudCreada .. 
+ ⇂ App\Listeners\NotificarResponsable@handle 
+ ⇂ App\Listeners\RegistrarAuditoria@handle 
+

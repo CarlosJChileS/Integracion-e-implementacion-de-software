@@ -1,0 +1,187 @@
+{
+  "info": {
+    "name": "Práctica 3.1 · Comunicación asíncrona ILIA",
+    "description": "Cuatro solicitudes reproducibles: tres eventos válidos con correlation_id distinto y cursos de prueba distintos, y un evento inválido. Usa datos ficticios y token Sanctum solo en variable privada local. Detén únicamente el worker de inscripciones antes del request 03 para observarlo pendiente; reinícialo después.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "course_slug",
+      "value": "prompting-para-docentes"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Válido 1 · correlation async-31-01",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "async-31-01"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"81111111-1111-4111-8111-111111111111\",\n  \"type\": \"enrollment.created\",\n  \"priority\": \"normal\",\n  \"data\": { \"course_slug\": \"{{course_slug}}\" }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/api/enrollment-events"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Aceptado de forma asíncrona', () => { pm.response.to.have.status(202); const b = pm.response.json(); pm.expect(b.status).to.eql('recibido'); pm.expect(b.correlation_id).to.eql('async-31-01'); pm.expect(b.message_id).to.be.a('string'); pm.expect(b.queue).to.eql('inscripciones'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · Válido 2 · correlation async-31-02",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "async-31-02"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"82222222-2222-4222-8222-222222222222\",\n  \"type\": \"enrollment.created\",\n  \"priority\": \"normal\",\n  \"data\": { \"course_slug\": \"notebooklm-en-el-aula\" }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/api/enrollment-events"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Aceptado de forma asíncrona', () => { pm.response.to.have.status(202); const b = pm.response.json(); pm.expect(b.status).to.eql('recibido'); pm.expect(b.correlation_id).to.eql('async-31-02'); pm.expect(b.message_id).to.be.a('string'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Consumidor detenido · correlation async-31-offline",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "async-31-offline"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"83333333-3333-4333-8333-333333333333\",\n  \"type\": \"enrollment.created\",\n  \"priority\": \"normal\",\n  \"data\": { \"course_slug\": \"evaluacion-formativa-digital\" }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/api/enrollment-events"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API acepta mientras el worker está detenido', () => { pm.response.to.have.status(202); const b = pm.response.json(); pm.expect(b.status).to.eql('recibido'); pm.expect(b.correlation_id).to.eql('async-31-offline'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Inválido · falta data.course_slug",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "async-31-invalid"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"84444444-4444-4444-8444-444444444444\",\n  \"type\": \"enrollment.created\",\n  \"priority\": \"normal\",\n  \"data\": {}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/api/enrollment-events"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rechaza antes de publicar', () => { pm.response.to.have.status(422); pm.expect(pm.response.json().errors).to.have.property('data.course_slug'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,8 @@ FILES: dict[str, Path] = {
     'documentacion/flujo_mensajes.mmd': BASE / 'docs' / 'flujo-mensajes.mmd',
     'postman/Practica-3.2-Enrutamiento-ILIA.postman_collection.json': BASE / 'postman' / 'Practica-3.2-Enrutamiento-ILIA.postman_collection.json',
     'codigo/app/Http/Controllers/Api/EnrollmentEventController.php': PROJECT / 'app/Http/Controllers/Api/EnrollmentEventController.php',
+    'codigo/app/Jobs/ProcessEnrollmentEvent.php': PROJECT / 'app/Jobs/ProcessEnrollmentEvent.php',
+    'codigo/app/Jobs/ProcessEnrollmentEvent.php': PROJECT / 'app/Jobs/ProcessEnrollmentEvent.php',
     'codigo/app/Http/Requests/RouteEnrollmentEventRequest.php': PROJECT / 'app/Http/Requests/RouteEnrollmentEventRequest.php',
     'codigo/app/Services/EnrollmentEvents/EnrollmentEventRouter.php': PROJECT / 'app/Services/EnrollmentEvents/EnrollmentEventRouter.php',
     'codigo/app/Services/EnrollmentEvents/EnrollmentEventFilter.php': PROJECT / 'app/Services/EnrollmentEvents/EnrollmentEventFilter.php',

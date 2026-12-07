@@ -1,0 +1,17 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100     15   0     15   0      0   2298      0                              0
+100     15   0     15   0      0   2260      0                              0
+100     15   0     15   0      0   2220      0                              0
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+Date: Wed, 02 Dec 2026 15:59:51 GMT
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+
+{"status":"ok"}

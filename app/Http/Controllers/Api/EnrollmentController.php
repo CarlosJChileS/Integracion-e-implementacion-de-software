@@ -28,10 +28,12 @@ class EnrollmentController extends Controller
         $enrollment = $service->createForUser(
             (string) $request->user()->getAuthIdentifier(),
             EnrollCourseData::fromValidated($request->validated()),
+            $request->attributes->get('correlation_id'),
         );
 
         return (new EnrollmentResource($enrollment))
             ->response()
+            ->header('X-Correlation-ID', (string) $request->attributes->get('correlation_id'))
             ->setStatusCode($enrollment->wasRecentlyCreated ? 201 : 200);
     }
 

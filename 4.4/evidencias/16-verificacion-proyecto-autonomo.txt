@@ -1,0 +1,17 @@
+Práctica 4.4: comprobación final de la imagen construida desde ./proyecto.
+
+docker compose up -d --build --wait --force-recreate -> api-8001, api-8002, NGINX y PostgreSQL healthy.
+docker compose exec -T nginx nginx -t -> syntax is ok; test is successful.
+
+Con PostgreSQL detenida:
+GET /api/health, ID local-copy-health-down -> HTTP 200, instance_id api-8001.
+GET /api/ready, ID local-copy-ready-down -> HTTP 503, ready false.
+Con PostgreSQL restaurada:
+GET /api/ready, ID local-copy-ready-restored -> HTTP 200, ready true.
+
+Con api-8002 detenida:
+GET /api/health, ID local-copy-api2-down -> HTTP 200 desde api-8001.
+Tras restaurar api-8002, Docker la marcó healthy; GET directo a los puertos 8001 y 8002 dieron HTTP 200 con esos instance_id.
+Tres consultas por NGINX después del retorno distribuyeron respuestas entre api-8001 y api-8002.
+
+El contexto Docker es 4.4/proyecto. La copia autónoma pasa ReadinessDatabaseProbeTest (1), OperationalHealthTest (4) y HealthEndpointTest (1).

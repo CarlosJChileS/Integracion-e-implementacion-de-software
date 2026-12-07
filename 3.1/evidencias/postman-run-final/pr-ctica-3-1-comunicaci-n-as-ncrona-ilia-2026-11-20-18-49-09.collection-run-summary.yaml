@@ -1,0 +1,69 @@
+kind: postman-cli-collection-run-summary
+schemaVersion: 1
+runId: b3548f52-c480-44ce-9b65-707102aea50b
+state: completed
+generatedAt: '2026-11-20T23:49:11.250Z'
+files:
+  summary: pr-ctica-3-1-comunicaci-n-as-ncrona-ilia-2026-11-20-18-49-09.collection-run-summary.yaml
+  executions: pr-ctica-3-1-comunicaci-n-as-ncrona-ilia-2026-11-20-18-49-09.collection-run-executions.yaml
+meta:
+  collection:
+    id: 8c6cdc77-1f86-4a83-84d1-7590230d3de0
+    name: Práctica 3.1 · Comunicación asíncrona ILIA
+    description:
+      content: 'Cuatro solicitudes reproducibles: tres eventos válidos con correlation_id distinto y cursos de prueba distintos, y un evento inválido. Usa datos ficticios y token Sanctum solo en variable privada local. Detén únicamente el worker de inscripciones antes del request 03 para observarlo pendiente; reinícialo después.'
+      type: text/plain
+  environment:
+    id: 9c1e28da-6af0-4fde-bb30-a9df87c0ce9a
+    name: null
+  started: '2026-11-20T23:49:10.653Z'
+  completed: '2026-11-20T23:49:11.250Z'
+  durationMs: 597
+environment:
+  cli:
+    version: 1.90.0
+    userAgent: Postman CLI/1.90.0
+    agent: codex
+  system:
+    os:
+      type: Windows_NT
+      platform: win32
+      arch: x64
+      release: 10.0.26300
+    hardware:
+      cpus: 12
+      totalMemory: 42656587776
+  isCI: false
+  ci: null
+  git:
+    branch: main
+    commit: 65bdb7defe71b3cf1da597942b7bfe1e152bcc91
+    commitShort: 65bdb7d
+    remoteUrl: https://github.com/CarlosJChileS/Integracion-e-implementacion-de-software.git
+    dirty: true
+stats:
+  iterations:
+    executed: 1
+    errors: 0
+  executedRequests:
+    executed: 4
+    errors: 0
+  prerequestScripts:
+    executed: 0
+    errors: 0
+  postresponseScripts:
+    executed: 4
+    errors: 0
+  tests:
+    executed: 4
+    failed: 0
+  timeStats:
+    responseAverage: 49.5
+    responseMin: 38
+    responseMax: 83
+    responseStandardDeviation: 19.345542122153102
+transfers:
+  responseTotal: 802
+failures: []
+executionsRecorded: 4
+simulation: null

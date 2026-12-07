@@ -1,0 +1,26 @@
+# Comprobación local, fuera del contenedor
+php artisan serve --host=127.0.0.1 --port=8000
+curl.exe -i http://127.0.0.1:8000/api/health
+
+# Build (contexto: raíz del proyecto; Dockerfile: carpeta de esta práctica)
+docker build --progress=plain -f 4.1/Dockerfile -t is803-api:v1 .
+docker images is803-api
+
+# Variables (archivo local ignorado por Git; no se copia a la imagen)
+Copy-Item 4.1/.env.docker.example 4.1/.env.docker
+# APP_KEY se generó localmente; su valor se excluyó de la entrega y del contexto.
+
+# Dos contenedores; ambos usan el puerto interno 8000
+docker run -d --name is803-api-a --env-file 4.1/.env.docker -p 8000:8000 is803-api:v1
+docker run -d --name is803-api-b --env-file 4.1/.env.docker -p 8001:8000 is803-api:v1
+docker ps --filter name=is803-api-
+docker inspect --format '{{.Name}} {{.Id}} {{json .NetworkSettings.Ports}}' is803-api-a is803-api-b
+curl.exe -i http://127.0.0.1:8000/api/health
+curl.exe -i http://127.0.0.1:8001/api/health
+
+# Detener solo A y consultar ambos mapeos
+docker stop is803-api-a
+curl.exe -i --max-time 5 http://127.0.0.1:8000/api/health  # curl exit 7: conexión rechazada
+curl.exe -i --max-time 5 http://127.0.0.1:8001/api/health  # HTTP 200, {"status":"ok"}
+
+docker stop is803-api-b  # limpieza al finalizar

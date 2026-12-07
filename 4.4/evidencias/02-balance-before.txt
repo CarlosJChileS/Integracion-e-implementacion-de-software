@@ -1,0 +1,162 @@
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-01 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:18 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-01
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-01"}
+HTTP=200 TIME=0.007154
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-02 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:18 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-02
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-02"}
+HTTP=200 TIME=0.008147
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-03 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:18 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-03
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8002","correlation_id":"balance-before-03"}
+HTTP=200 TIME=0.012049
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-04 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:18 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-04
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-04"}
+HTTP=200 TIME=0.012384
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-05 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:18 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-05
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8002","correlation_id":"balance-before-05"}
+HTTP=200 TIME=0.007653
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-06 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:19 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-06
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-06"}
+HTTP=200 TIME=0.007915
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-07 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:19 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-07
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8002","correlation_id":"balance-before-07"}
+HTTP=200 TIME=0.008706
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-08 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:19 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-08
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-08"}
+HTTP=200 TIME=0.009312
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-09 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:19 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-09
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8002","correlation_id":"balance-before-09"}
+HTTP=200 TIME=0.007588
+
+Command: curl.exe --noproxy * -i -H X-Correlation-ID:balance-before-10 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:52:19 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: balance-before-10
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8001","correlation_id":"balance-before-10"}
+HTTP=200 TIME=0.007922
+
+Distribution: api-8001=6, api-8002=4

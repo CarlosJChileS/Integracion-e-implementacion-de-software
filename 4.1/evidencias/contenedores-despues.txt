@@ -1,0 +1,2 @@
+CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS          PORTS                                         NAMES
+54144491d0f4   is803-api:v1   "docker-php-entrypoi…"   28 seconds ago   Up 27 seconds   0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp   is803-api-b

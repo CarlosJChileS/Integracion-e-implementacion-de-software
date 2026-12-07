@@ -1,48 +1,49 @@
-# Práctica 3.1 · Gestión de estado y actualización en tiempo real
+# Práctica 3.1 · Infraestructura de comunicación asíncrona
 
-**Implementación y demostración:** Carlos Chile
-**Proyecto de aula:** ILIA · gestor de solicitudes académicas
-**Repositorio:** [Integración e implementación de software](https://github.com/CarlosJChileS/Integracion-e-implementacion-de-software/tree/main/3.1)
+La implementación que corresponde a la guía **individual** de IS-803, con productor, cola persistente, consumidor Laravel, correlación, colección Postman, comparación y diagrama, está documentada en [README_ASINCRONA.md](README_ASINCRONA.md). Importa `postman/Practica-3.1-Asincrona-ILIA.postman_collection.json` y consulta el diagrama en `docs/flujo-asincrono.mmd`.
 
-## Resultado
+La carpeta `app/` que sigue contiene la primera actividad grupal del mismo tema sobre estado compartido. Es una actividad distinta; no representa la implementación asíncrona solicitada para esta práctica individual.
 
-La aplicación Expo comparte una sola lista de solicitudes mediante `SolicitudesProvider`. El formulario agrega elementos al contexto y `ListaSolicitudes` y `ResumenSolicitudes` leen ese mismo estado con `useContext`; al crear o completar una solicitud, la lista y los contadores se actualizan inmediatamente, sin recargar la pantalla.
+---
 
-La lista inicial contiene dos solicitudes pendientes. La demostración añade una tercera para comprobar que cambian el listado, el total y el contador de pendientes. El ejercicio para compañeros usa el botón **Listo** para cambiar una solicitud a completada y comprobar que el contador de pendientes disminuye.
+# Práctica grupal: gestión de estado y actualización en tiempo real
 
-## Requisitos
+**Proyecto:** ILIA · gestor de solicitudes académicas  
+**Integrante documentado:** Carlos Chile  
+**Otros integrantes del grupo:** completar antes de entregar, según la lista oficial del equipo  
+**Repositorio:** [Integración e implementación de software · práctica 3.1](https://github.com/CarlosJChileS/Integracion-e-implementacion-de-software/tree/main/3.1)
 
-- Node.js LTS y npm.
-- Expo Go en un teléfono para ejecutar la app móvil, o un navegador para reproducir la demo web.
+## Objetivo
 
-## Ejecutar
+Comprobar que la lista de solicitudes y un resumen en otro componente consumen el mismo estado React y se actualizan inmediatamente, sin recargar la pantalla. La demostración es local y en memoria. No comunica cambios a otros teléfonos.
 
-Desde esta carpeta (`3.1/app`):
+## Preparación y ejecución
+
+Requisitos: Node.js LTS y npm. Extrae el paquete, abre una terminal en `app` y ejecuta:
 
 ```powershell
 npm install
 npx expo start
 ```
 
-Escanea el QR con Expo Go para abrir Android o iOS. Para ejecutar en navegador:
+Escanea el QR con Expo Go o abre la versión web:
 
 ```powershell
 npx expo start --web
 ```
 
-## Recorrido técnico
+## Procedimiento de implementación
 
-1. `app/src/context/SolicitudesContext.jsx` crea el contexto y el provider. El provider inicializa la lista, implementa `agregarSolicitud` y permite cambiar una solicitud a completada.
-2. `app/App.js` envuelve la pantalla con `<SolicitudesProvider>`.
-3. `app/src/components/FormularioSolicitud.jsx` valida que el texto no esté vacío y agrega una solicitud a través de `useSolicitudes()`.
-4. `app/src/components/SolicitudesPanel.jsx` exporta `ListaSolicitudes` y `ResumenSolicitudes`. Ambos usan `useSolicitudes()`; el resumen cuenta pendientes sobre la misma lista que representa la lista visual.
-5. Al agregar una solicitud, React actualiza en memoria el contexto y vuelve a dibujar ambos componentes. Al completar una, la lista cambia su etiqueta y el total pendiente baja.
+1. `app/src/context/SolicitudesContext.jsx` crea el contexto. `SolicitudesProvider` inicia dos solicitudes y expone `solicitudes`, `agregarSolicitud` y `marcarCompletada`.
+2. `app/App.js` envuelve toda la pantalla con `SolicitudesProvider`.
+3. `FormularioSolicitud` consume `agregarSolicitud` con `useSolicitudes()` y añade una solicitud validada.
+4. `ResumenSolicitudes` y `ListaSolicitudes` usan el mismo hook. El resumen cuenta total y pendientes; la lista muestra el texto y permite marcar como completada.
+5. Al agregar o completar, `setSolicitudes` actualiza el estado de React. Los dos componentes consumidores se vuelven a renderizar en el mismo dispositivo, sin refrescar.
 
-Fragmento central del provider:
+### Provider
 
 ```jsx
 const [solicitudes, setSolicitudes] = useState(solicitudesIniciales);
-
 const agregarSolicitud = (texto) => {
   const nuevaSolicitud = createSolicitud(texto);
   if (!nuevaSolicitud) return false;
@@ -51,51 +52,38 @@ const agregarSolicitud = (texto) => {
 };
 ```
 
-## Conceptos para explicar
+## Demostración y verificación
 
-- **Estado:** datos que pueden cambiar mientras la pantalla está abierta.
-- **Provider:** componente que mantiene la lista y la pone a disposición de los componentes descendientes.
-- **useContext:** hook con el que formulario, lista y resumen consultan las acciones o datos del mismo provider.
-- **Actualización local:** al ejecutar `setSolicitudes`, React vuelve a renderizar los consumidores del contexto sin recargar la pantalla.
-## Actualización local y tiempo real entre dispositivos
+1. Abre la aplicación. El resumen muestra dos solicitudes y dos pendientes.
+2. Escribe `Comprobar documentos de ingreso` y pulsa **Agregar solicitud**. Aparece la tercera fila; total y pendientes cambian a 3 sin recargar.
+3. Pulsa **Listo** en la primera solicitud. La fila cambia a completada y pendientes baja a 2.
+4. Ejecuta `npm test` desde `app`: se validan entradas, creación de solicitudes y conteo de pendientes.
 
-Esta práctica demuestra actualización inmediata **local** dentro de la aplicación: los componentes comparten estado en memoria en un solo proceso. No implementa sincronización entre teléfonos ni persistencia en Laravel. Si se cierra la app, las solicitudes creadas desaparecen; otro dispositivo no recibe esos cambios. La sincronización real entre dispositivos requeriría un backend o servicio compartido, persistencia y un canal de actualización, por ejemplo WebSockets o eventos en tiempo real.
+## Estado local y sincronización entre dispositivos
 
-## Guion de exposición de 25 minutos
+`useState` mantiene los datos en memoria dentro de esta ejecución de la aplicación. El contexto comparte ese estado entre sus componentes descendientes. Si se cierra la app, las nuevas solicitudes se pierden; otra instalación no recibe cambios. Para sincronizar dispositivos hace falta persistencia en un backend y un mecanismo de comunicación compartido, como WebSockets o eventos en tiempo real. Esta práctica no implementa esa comunicación.
+
+## Ejercicio para los compañeros
+
+Añadan un contador de pendientes y un botón para completar una solicitud. Al pulsar el botón, verifiquen que cambian tanto el estado visible de la fila como el contador de pendientes.
+
+## Exposición de 25 minutos
 
 | Tiempo | Actividad |
 |---|---|
-| 5 min | Explicar estado, Context, `useState`, `useContext` y la diferencia entre actualizar una vista local y sincronizar dispositivos. |
-| 10 min | Ejecutar el proyecto, mostrar `SolicitudesContext.jsx`, señalar el provider en `App.js` y agregar una solicitud mientras se observan la lista y los dos contadores. |
-| 7 min | Guiar el ejercicio: cada equipo usa **Listo** para completar una solicitud y comprueba el cambio en la fila y en pendientes. |
-| 3 min | Verificar el resultado, preguntar qué ocurriría al cerrar la app o abrirla en otro teléfono y resolver dudas. |
+| 5 min | Presentar el problema, estado, Context, `useState`, `useContext` y la diferencia entre estado local y sincronización entre dispositivos. |
+| 10 min | Ejecutar la app, revisar el provider y agregar una solicitud mientras se observan lista y resumen. |
+| 7 min | Guiar el ejercicio de completar una solicitud y observar la disminución de pendientes. |
+| 3 min | Comprobar el resultado y responder preguntas sobre memoria local y otros dispositivos. |
 
-### Demostración
+## Evidencias incluidas
 
-1. Inicia la app con Expo Go o en web.
-2. Antes de interactuar, observa **2 en total** y **2 pendientes**.
-3. Escribe `Comprobar documentos de ingreso` y pulsa **Agregar solicitud**.
-4. Comprueba sin recargar: aparece la tercera fila, el total cambia a 3 y pendientes cambia a 3.
-5. Pulsa **Listo** en la primera solicitud. La fila aparece como completada y pendientes baja a 2.
-6. Aclara que el cambio es local y en memoria; no es una transmisión a otros dispositivos.
+- `evidencias/antes.png`: pantalla inicial.
+- `evidencias/despues-agregar.png`: solicitud agregada y contadores actualizados.
+- `evidencias/despues-completar.png`: fila completada y pendientes actualizado.
+- `evidencias/provider.png`: código del provider compartido.
+- `Evidencias_Practica_3_1.pdf`: informe con procedimiento, explicación, capturas y enlace de repositorio.
 
-## Evidencias
+## Materiales de Moodle
 
-- [Estado inicial](evidencias/antes.png)
-- [Después de agregar una solicitud](evidencias/despues-agregar.png)
-- [Después de completar una solicitud](evidencias/despues-completar.png)
-- [Código del provider](app/src/context/SolicitudesContext.jsx)
-- [Colección de pruebas automatizadas](app/tests/solicitudes.test.js)
-
-Las capturas se obtuvieron ejecutando el proyecto en un navegador con viewport móvil. `npm test` valida la normalización del texto, el rechazo de entradas vacías y el cálculo de solicitudes pendientes. La interacción de alta y cambio de estado también se verificó sobre la interfaz renderizada.
-
-## Espacios de Moodle
-
-La guía señala estos espacios para la actividad y sus materiales asociados:
-
-- `Guia_Consulta_Grupal_Tema_3_1_Gestion_Estado`
-- `Práctica 3.1 · Gestor de estado en la aplicación`
-- `Autónomo 3.1 · Beneficios de la gestión de estado`
-## Autor
-
-Carlos Chile (implementación documentada en este repositorio). La guía pide registrar a todos los integrantes de la exposición; solo se incluye aquí el nombre confirmado en esta práctica.
+La guía vincula esta actividad con `Guia_Consulta_Grupal_Tema_3_1_Gestion_Estado`, `Práctica 3.1 · Gestor de estado en la aplicación` y `Autónomo 3.1 · Beneficios de la gestión de estado`.

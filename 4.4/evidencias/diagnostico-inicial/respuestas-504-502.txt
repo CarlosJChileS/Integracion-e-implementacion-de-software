@@ -1,0 +1,103 @@
+Escenario PostgreSQL detenido; tres solicitudes por endpoint vía NGINX.
+
+Command: curl.exe -sS -i -H X-Correlation-ID:db-down-health-1 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:47:36 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: db-down-health-1
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8002","correlation_id":"db-down-health-1"}
+HTTP=200 TIME=0.010013
+
+Command: curl.exe -sS -i -H X-Correlation-ID:db-down-health-2 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:47:36 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: db-down-health-2
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8001","correlation_id":"db-down-health-2"}
+HTTP=200 TIME=0.009746
+
+Command: curl.exe -sS -i -H X-Correlation-ID:db-down-health-3 http://127.0.0.1:18090/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:47:36 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: 127.0.0.1
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+X-Correlation-ID: db-down-health-3
+Access-Control-Allow-Origin: *
+
+{"status":"ok","instance_id":"api-8002","correlation_id":"db-down-health-3"}
+HTTP=200 TIME=0.011799
+
+Command: curl.exe -sS -i -H X-Correlation-ID:db-down-ready-1 http://127.0.0.1:18090/api/ready
+HTTP/1.1 504 Gateway Time-out
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:47:42 GMT
+Content-Type: text/html
+Content-Length: 168
+Connection: keep-alive
+
+<html>
+<head><title>504 Gateway Time-out</title></head>
+<body>
+<center><h1>504 Gateway Time-out</h1></center>
+<hr><center>nginx/1.31.10</center>
+</body>
+</html>
+
+HTTP=504 TIME=6.006378
+
+Command: curl.exe -sS -i -H X-Correlation-ID:db-down-ready-2 http://127.0.0.1:18090/api/ready
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:47:42 GMT
+Content-Type: text/html
+Content-Length: 158
+Connection: keep-alive
+
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx/1.31.10</center>
+</body>
+</html>
+
+HTTP=502 TIME=0.002013
+
+Command: curl.exe -sS -i -H X-Correlation-ID:db-down-ready-3 http://127.0.0.1:18090/api/ready
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 22:47:42 GMT
+Content-Type: text/html
+Content-Length: 158
+Connection: keep-alive
+
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx/1.31.10</center>
+</body>
+</html>
+
+HTTP=502 TIME=0.001851

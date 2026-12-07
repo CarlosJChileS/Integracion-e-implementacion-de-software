@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+evidencias/*.log
+evidencias/*.json
+
+# Proyecto Laravel local de esta práctica
+proyecto/.env
+proyecto/vendor/
+proyecto/storage/logs/*
+proyecto/bootstrap/cache/*.php
+proyecto/.env.*
+!proyecto/.env.example
+proyecto/storage/framework/cache/**
+proyecto/storage/framework/sessions/**
+proyecto/storage/framework/views/*.php
+proyecto/storage/framework/testing/*

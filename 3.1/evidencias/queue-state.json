@@ -1,0 +1,22 @@
+{
+  "valid_accepted": 3,
+  "pending_before": 3,
+  "pending_after": 0,
+  "processed": 3,
+  "failed": 0,
+  "worker_jobs": [
+    {
+      "job": 1,
+      "duration_ms": 26.14
+    },
+    {
+      "job": 2,
+      "duration_ms": 35.04
+    },
+    {
+      "job": 3,
+      "duration_ms": 27.42
+    }
+  ],
+  "source": "Laravel queue:monitor + queue:work --stop-when-empty, captura 2026-11-20 local"
+}

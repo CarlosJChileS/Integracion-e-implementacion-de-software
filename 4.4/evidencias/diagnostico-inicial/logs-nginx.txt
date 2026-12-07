@@ -1,0 +1,6 @@
+is803-44-nginx  | 2026-12-05T22:47:36+00:00 correlation_id=db-down-health-1 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.006 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:47:36+00:00 correlation_id=db-down-health-2 status=200 upstream_addr=172.23.0.4:8000 upstream_status=200 request_time=0.007 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:47:36+00:00 correlation_id=db-down-health-3 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.007 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:47:42+00:00 correlation_id=db-down-ready-1 status=504 upstream_addr=172.23.0.4:8000, 172.23.0.3:8000 upstream_status=504, 504 request_time=6.003 request="GET /api/ready HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:47:42+00:00 correlation_id=db-down-ready-2 status=502 upstream_addr=api_pool upstream_status=502 request_time=0.000 request="GET /api/ready HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:47:42+00:00 correlation_id=db-down-ready-3 status=502 upstream_addr=api_pool upstream_status=502 request_time=0.000 request="GET /api/ready HTTP/1.1"

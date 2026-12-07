@@ -1,0 +1,403 @@
+---
+kind: postman-cli-collection-run-executions
+schemaVersion: 1
+runId: 29d069de-b7ec-46e7-88d7-9fbe58232bda
+summaryFile: pr-ctica-3-1-comunicaci-n-as-ncrona-ilia-2026-11-20-18-48-20.collection-run-summary.yaml
+collection:
+  id: df3e1a64-97f7-46f1-9cf4-e445339e8bc5
+  name: Práctica 3.1 · Comunicación asíncrona ILIA
+generatedAt: '2026-11-20T23:48:21.112Z'
+---
+iteration: 0
+cursorRef: ee7e6298-d8bb-4c81-8dad-6c9559ebaf83
+item:
+  id: 66da2dee-f4de-428c-9df2-669023590e49
+  name: 01 · Válido 1 · correlation async-31-01
+  folders:
+    - 01 · Válido 1 · correlation async-31-01
+  fullName: 01 · Válido 1 · correlation async-31-01
+  parent:
+    id: df3e1a64-97f7-46f1-9cf4-e445339e8bc5
+    name: Práctica 3.1 · Comunicación asíncrona ILIA
+    folders: []
+request:
+  method: POST
+  url:
+    protocol: http
+    port: '8131'
+    path:
+      - api
+      - enrollment-events
+    host:
+      - '127'
+      - '0'
+      - '0'
+      - '1'
+    query: []
+    variable: []
+  headers:
+    - key: Authorization
+      value: Bearer [REDACTED]
+    - key: Content-Type
+      value: application/json
+    - key: X-Correlation-ID
+      value: async-31-01
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: [REDACTED]
+      system: true
+    - key: Host
+      value: 127.0.0.1:8131
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Content-Length
+      value: '162'
+      system: true
+  body:
+    mode: raw
+    raw: |-
+      {
+        "id": "81111111-1111-4111-8111-111111111111",
+        "type": "enrollment.created",
+        "priority": "normal",
+        "data": { "course_slug": "prompting-para-docentes" }
+      }
+    options:
+      raw:
+        language: json
+response:
+  id: f47411ea-669d-4e7c-bccd-42cd5c353841
+  code: 202
+  status: Accepted
+  responseTime: 139
+  responseSize: 208
+  headers:
+    - key: Host
+      value: 127.0.0.1:8131
+    - key: Connection
+      value: close
+    - key: X-Powered-By
+      value: PHP/8.4.0
+    - key: Cache-Control
+      value: no-cache, private
+    - key: Date
+      value: Fri, 20 Nov 2026 23:48:21 GMT
+    - key: Content-Type
+      value: application/json
+    - key: X-Correlation-ID
+      value: async-31-01
+    - key: Access-Control-Allow-Origin
+      value: '*'
+  body: '{"destination":"inscripciones","status":"recibido","message_id":"f0cf78c2-de81-4b0a-a561-f3de209f20c4","event_id":"81111111-1111-4111-8111-111111111111","correlation_id":"async-31-01","queue":"inscripciones"}'
+tests:
+  - name: Aceptado de forma asíncrona
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: ff5a1855-6f8e-4be3-847c-24841dc50e4f
+item:
+  id: 4456b3a2-e194-4b20-87c1-451e9774a1db
+  name: 02 · Válido 2 · correlation async-31-02
+  folders:
+    - 02 · Válido 2 · correlation async-31-02
+  fullName: 02 · Válido 2 · correlation async-31-02
+  parent:
+    id: df3e1a64-97f7-46f1-9cf4-e445339e8bc5
+    name: Práctica 3.1 · Comunicación asíncrona ILIA
+    folders: []
+request:
+  method: POST
+  url:
+    protocol: http
+    port: '8131'
+    path:
+      - api
+      - enrollment-events
+    host:
+      - '127'
+      - '0'
+      - '0'
+      - '1'
+    query: []
+    variable: []
+  headers:
+    - key: Authorization
+      value: Bearer [REDACTED]
+    - key: Content-Type
+      value: application/json
+    - key: X-Correlation-ID
+      value: async-31-02
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: [REDACTED]
+      system: true
+    - key: Host
+      value: 127.0.0.1:8131
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Content-Length
+      value: '160'
+      system: true
+  body:
+    mode: raw
+    raw: |-
+      {
+        "id": "82222222-2222-4222-8222-222222222222",
+        "type": "enrollment.created",
+        "priority": "normal",
+        "data": { "course_slug": "notebooklm-en-el-aula" }
+      }
+    options:
+      raw:
+        language: json
+response:
+  id: d3930f20-7cbf-4004-b7e7-a67b19daf4d4
+  code: 202
+  status: Accepted
+  responseTime: 46
+  responseSize: 208
+  headers:
+    - key: Host
+      value: 127.0.0.1:8131
+    - key: Connection
+      value: close
+    - key: X-Powered-By
+      value: PHP/8.4.0
+    - key: Cache-Control
+      value: no-cache, private
+    - key: Date
+      value: Fri, 20 Nov 2026 23:48:21 GMT
+    - key: Content-Type
+      value: application/json
+    - key: X-Correlation-ID
+      value: async-31-02
+    - key: Access-Control-Allow-Origin
+      value: '*'
+  body: '{"destination":"inscripciones","status":"recibido","message_id":"28c44b31-ccc2-4272-a410-1dcf93877ca5","event_id":"82222222-2222-4222-8222-222222222222","correlation_id":"async-31-02","queue":"inscripciones"}'
+tests:
+  - name: Aceptado de forma asíncrona
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 212a0754-b9b6-47c8-a773-4c22fd465c8c
+item:
+  id: d32aecf6-221a-4678-8ca6-2e2b5933f054
+  name: 03 · Consumidor detenido · correlation async-31-offline
+  folders:
+    - 03 · Consumidor detenido · correlation async-31-offline
+  fullName: 03 · Consumidor detenido · correlation async-31-offline
+  parent:
+    id: df3e1a64-97f7-46f1-9cf4-e445339e8bc5
+    name: Práctica 3.1 · Comunicación asíncrona ILIA
+    folders: []
+request:
+  method: POST
+  url:
+    protocol: http
+    port: '8131'
+    path:
+      - api
+      - enrollment-events
+    host:
+      - '127'
+      - '0'
+      - '0'
+      - '1'
+    query: []
+    variable: []
+  headers:
+    - key: Authorization
+      value: Bearer [REDACTED]
+    - key: Content-Type
+      value: application/json
+    - key: X-Correlation-ID
+      value: async-31-offline
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: [REDACTED]
+      system: true
+    - key: Host
+      value: 127.0.0.1:8131
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Content-Length
+      value: '162'
+      system: true
+  body:
+    mode: raw
+    raw: |-
+      {
+        "id": "83333333-3333-4333-8333-333333333333",
+        "type": "enrollment.created",
+        "priority": "normal",
+        "data": { "course_slug": "prompting-para-docentes" }
+      }
+    options:
+      raw:
+        language: json
+response:
+  id: fa2b0ac9-5c0d-481d-b48f-55e40642c25e
+  code: 202
+  status: Accepted
+  responseTime: 38
+  responseSize: 213
+  headers:
+    - key: Host
+      value: 127.0.0.1:8131
+    - key: Connection
+      value: close
+    - key: X-Powered-By
+      value: PHP/8.4.0
+    - key: Cache-Control
+      value: no-cache, private
+    - key: Date
+      value: Fri, 20 Nov 2026 23:48:21 GMT
+    - key: Content-Type
+      value: application/json
+    - key: X-Correlation-ID
+      value: async-31-offline
+    - key: Access-Control-Allow-Origin
+      value: '*'
+  body: '{"destination":"inscripciones","status":"recibido","message_id":"a689a199-8dca-44c9-8fce-e04d60efc608","event_id":"83333333-3333-4333-8333-333333333333","correlation_id":"async-31-offline","queue":"inscripciones"}'
+tests:
+  - name: API acepta mientras el worker está detenido
+    status: passed
+errors: []
+---
+iteration: 0
+cursorRef: 177885f7-dd39-4ef1-b086-2776ced1667a
+item:
+  id: d07a68d3-9563-4000-8eba-de823a847eb8
+  name: 04 · Inválido · falta data.course_slug
+  folders:
+    - 04 · Inválido · falta data.course_slug
+  fullName: 04 · Inválido · falta data.course_slug
+  parent:
+    id: df3e1a64-97f7-46f1-9cf4-e445339e8bc5
+    name: Práctica 3.1 · Comunicación asíncrona ILIA
+    folders: []
+request:
+  method: POST
+  url:
+    protocol: http
+    port: '8131'
+    path:
+      - api
+      - enrollment-events
+    host:
+      - '127'
+      - '0'
+      - '0'
+      - '1'
+    query: []
+    variable: []
+  headers:
+    - key: Authorization
+      value: Bearer [REDACTED]
+    - key: Content-Type
+      value: application/json
+    - key: X-Correlation-ID
+      value: async-31-invalid
+    - key: User-Agent
+      value: PostmanRuntime/7.56.2
+      system: true
+    - key: Accept
+      value: '*/*'
+      system: true
+    - key: Cache-Control
+      value: no-cache
+      system: true
+    - key: Postman-Token
+      value: [REDACTED]
+      system: true
+    - key: Host
+      value: 127.0.0.1:8131
+      system: true
+    - key: Accept-Encoding
+      value: gzip, deflate, br
+      system: true
+    - key: Connection
+      value: keep-alive
+      system: true
+    - key: Content-Length
+      value: '120'
+      system: true
+  body:
+    mode: raw
+    raw: |-
+      {
+        "id": "84444444-4444-4444-8444-444444444444",
+        "type": "enrollment.created",
+        "priority": "normal",
+        "data": {}
+      }
+    options:
+      raw:
+        language: json
+response:
+  id: ca73d6e7-0fa5-4996-871c-4553642c4d05
+  code: 422
+  status: Unprocessable Content
+  responseTime: 14
+  responseSize: 173
+  headers:
+    - key: Host
+      value: 127.0.0.1:8131
+    - key: Connection
+      value: close
+    - key: X-Powered-By
+      value: PHP/8.4.0
+    - key: Cache-Control
+      value: no-cache, private
+    - key: Date
+      value: Fri, 20 Nov 2026 23:48:21 GMT
+    - key: Content-Type
+      value: application/json
+    - key: Access-Control-Allow-Origin
+      value: '*'
+  body: '{"message":"The data field is required. (and 1 more error)","errors":{"data":["The data field is required."],"data.course_slug":["The data.course slug field is required."]}}'
+tests:
+  - name: Rechaza antes de publicar
+    status: passed
+errors: []

@@ -1,0 +1,42 @@
+is803-44-nginx  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+is803-44-nginx  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+is803-44-nginx  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+is803-44-nginx  | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+is803-44-nginx  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+is803-44-nginx  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+is803-44-nginx  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+is803-44-nginx  | /docker-entrypoint.sh: Configuration complete; ready for start up
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: using the "epoll" event method
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: nginx/1.31.10
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: OS: Linux 6.18.58.1-microsoft-standard-WSL2
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker processes
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 21
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 22
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 23
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 24
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 25
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 26
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 27
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 28
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 29
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 30
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 31
+is803-44-nginx  | 2026/12/05 22:58:55 [notice] 1#1: start worker process 32
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=normal-health-1 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.006 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=normal-health-2 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.006 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=normal-health-3 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.011 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=normal-ready-1 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.013 request="GET /api/ready HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=normal-ready-2 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.012 request="GET /api/ready HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=normal-ready-3 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.013 request="GET /api/ready HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=balance-before-1 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.007 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=balance-before-2 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.007 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=balance-before-3 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.009 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:10+00:00 correlation_id=balance-before-4 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.009 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:11+00:00 correlation_id=balance-before-5 status=200 upstream_addr=172.23.0.4:8000 upstream_status=200 request_time=0.007 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:11+00:00 correlation_id=balance-before-6 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.007 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:11+00:00 correlation_id=balance-before-7 status=200 upstream_addr=172.23.0.4:8000 upstream_status=200 request_time=0.007 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:11+00:00 correlation_id=balance-before-8 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.006 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:11+00:00 correlation_id=balance-before-9 status=200 upstream_addr=172.23.0.4:8000 upstream_status=200 request_time=0.010 request="GET /api/health HTTP/1.1"
+is803-44-nginx  | 2026-12-05T22:59:11+00:00 correlation_id=balance-before-10 status=200 upstream_addr=172.23.0.3:8000 upstream_status=200 request_time=0.016 request="GET /api/health HTTP/1.1"

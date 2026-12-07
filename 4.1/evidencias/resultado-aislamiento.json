@@ -1,0 +1,54 @@
+{
+  "fecha_local": "2026-12-02",
+  "endpoint": "GET /api/health",
+  "respuesta_antes_docker": {
+    "url": "http://127.0.0.1:8000/api/health",
+    "status_code": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "imagen": "is803-api:v1",
+  "imagen_construida_con": "php:8.4-cli",
+  "motivo_php84": "composer.lock resuelve Symfony 8, que requiere PHP >= 8.4; composer install falló con php:8.3-cli.",
+  "contenedores_antes": [
+    {
+      "name": "is803-api-a",
+      "host": "127.0.0.1:8000",
+      "container": "8000/tcp",
+      "health_http": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "is803-api-b",
+      "host": "127.0.0.1:8001",
+      "container": "8000/tcp",
+      "health_http": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  ],
+  "detencion": "docker stop is803-api-a",
+  "despues": [
+    {
+      "host": "127.0.0.1:8000",
+      "resultado": "curl exit 7: conexión rechazada; no hay respuesta HTTP."
+    },
+    {
+      "host": "127.0.0.1:8001",
+      "resultado": "HTTP 200",
+      "body": {
+        "status": "ok"
+      }
+    }
+  ],
+  "imagen_sin_dotenv": true,
+  "docker_context_bytes": 526000,
+  "tests": {
+    "passed": 45,
+    "assertions": 188
+  }
+}

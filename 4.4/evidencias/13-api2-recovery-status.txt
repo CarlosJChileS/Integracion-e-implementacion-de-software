@@ -1,0 +1,7 @@
+NAME                SERVICE   STATUS                        PORTS
+is803-44-api-8001   api1      Up (healthy)                  127.0.0.1:8001->8000/tcp
+is803-44-api-8002   api2      Up (healthy)                  127.0.0.1:8002->8000/tcp
+is803-44-nginx      nginx     Up (healthy)                  127.0.0.1:18090->8080/tcp
+is803-44-postgres   database  Up (healthy)                  5432/tcp (solo red interna)
+
+Después de iniciar api2, se esperó a que su healthcheck reportara healthy antes de ejecutar las diez consultas de recuperación.

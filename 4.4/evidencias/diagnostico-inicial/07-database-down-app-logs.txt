@@ -1,0 +1,8 @@
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"db-down-health-2","timestamp":"2026-12-05T22:52:32+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"db-down-health-1","timestamp":"2026-12-05T22:52:32+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"db-down-ready-1","timestamp":"2026-12-05T22:52:48+00:00","path":"/api/ready","instance_id":"api-8001","status":503}
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"db-down-health-3","timestamp":"2026-12-05T22:52:33+00:00","path":"/api/health","instance_id":"api-8002","status":200}
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"db-down-ready-1","timestamp":"2026-12-05T22:52:56+00:00","path":"/api/ready","instance_id":"api-8002","status":503}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"db-down-ready-2","timestamp":"2026-12-05T22:53:04+00:00","path":"/api/ready","instance_id":"api-8001","status":503}
+is803-44-api-8002  |   local.INFO: api.request.completed {"correlation_id":"db-down-ready-2","timestamp":"2026-12-05T22:53:12+00:00","path":"/api/ready","instance_id":"api-8002","status":503}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"db-down-ready-3","timestamp":"2026-12-05T22:53:21+00:00","path":"/api/ready","instance_id":"api-8001","status":503}

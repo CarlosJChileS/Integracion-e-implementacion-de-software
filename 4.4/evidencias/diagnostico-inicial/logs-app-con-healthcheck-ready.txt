@@ -1,0 +1,2 @@
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"db-down-health-1","timestamp":"2026-12-05T22:50:03+00:00","path":"/api/health","instance_id":"api-8001","status":200}
+is803-44-api-8001  |   local.INFO: api.request.completed {"correlation_id":"db-down-health-2","timestamp":"2026-12-05T22:50:03+00:00","path":"/api/health","instance_id":"api-8001","status":200}

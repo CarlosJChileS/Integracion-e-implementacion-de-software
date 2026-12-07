@@ -2,6 +2,11 @@
 
 **Estudiante:** Carlos Chile · **Curso:** 8.º nivel / A · **Proyecto:** ILIA
 
+## Entrega descargable
+
+- [Proyecto completo en ZIP](Entrega_Practica_3_3_Orquestacion.zip): incluye el backend Laravel, la colección Postman, los dos servicios de prueba, pruebas, documentación y evidencias. Para instalar dependencias y arrancar la copia extraída, consulta `README_ENTREGA_3.3.md` en la raíz del ZIP.
+- [Informe PDF de la práctica](Practica_3.3_Carlos_Chile.pdf).
+
 ## Objetivo
 
 El endpoint orquestador combina el usuario y el estado de una solicitud desde dos servicios HTTP independientes. El cliente obtiene un único JSON y puede correlacionar la solicitud distribuida usando `X-Correlation-ID`.

@@ -1,0 +1,24 @@
+LABEL=normal-health
+CORRELATION=normal-health-1
+HTTP=200 TIME=0.008581{"status":"ok","instance_id":"api-8001","correlation_id":"normal-health-1"}
+
+LABEL=normal-health
+CORRELATION=normal-health-2
+HTTP=200 TIME=0.008980{"status":"ok","instance_id":"api-8001","correlation_id":"normal-health-2"}
+
+LABEL=normal-health
+CORRELATION=normal-health-3
+HTTP=200 TIME=0.016753{"status":"ok","instance_id":"api-8001","correlation_id":"normal-health-3"}
+
+LABEL=normal-ready
+CORRELATION=normal-ready-1
+HTTP=200 TIME=0.032598{"ready":true,"instance_id":"api-8001","correlation_id":"normal-ready-1"}
+
+LABEL=normal-ready
+CORRELATION=normal-ready-2
+HTTP=200 TIME=0.033409{"ready":true,"instance_id":"api-8001","correlation_id":"normal-ready-2"}
+
+LABEL=normal-ready
+CORRELATION=normal-ready-3
+HTTP=200 TIME=0.015090{"ready":true,"instance_id":"api-8001","correlation_id":"normal-ready-3"}
+

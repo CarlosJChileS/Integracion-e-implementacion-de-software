@@ -1,0 +1,29 @@
+Práctica 4.3 — Evidencia de ejecución
+Fecha: 2026-12-05 13:31:39 -05:00
+Comando: docker compose ps
+
+NAME             IMAGE                        COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+is803-archivos   nginx:alpine                 "/docker-entrypoint.…"   archivos   44 seconds ago   Up 42 seconds (healthy)   80/tcp
+is803-backend    is803-practica-4-3-backend   "docker-php-entrypoi…"   backend    43 seconds ago   Up 37 seconds (healthy)   8000/tcp
+is803-cliente    curlimages/curl:8.12.1       "/entrypoint.sh sh -…"   cliente    43 seconds ago   Up 25 seconds             
+is803-postgres   postgres:16-alpine           "docker-entrypoint.s…"   database   44 seconds ago   Up 42 seconds (healthy)   5432/tcp
+is803-proxy      nginx:alpine                 "/docker-entrypoint.…"   proxy      43 seconds ago   Up 31 seconds (healthy)   0.0.0.0:8088->8080/tcp, [::]:8088->8080/tcp
+
+Comando: docker compose exec proxy nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+Comando: docker compose exec proxy nginx -s reload
+2026/12/05 18:31:40 [notice] 105#105: signal process started
+
+Comando local: curl.exe -i http://127.0.0.1:8000/api/health
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.4.0
+Cache-Control: no-cache, private
+Date: Sat, 05 Dec 2026 18:31:40 GMT
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+
+{"status":"ok"}

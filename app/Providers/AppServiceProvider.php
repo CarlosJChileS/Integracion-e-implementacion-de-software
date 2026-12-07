@@ -19,6 +19,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Laravel 13 auto-discovers the two listeners in app/Listeners.
     }
 }

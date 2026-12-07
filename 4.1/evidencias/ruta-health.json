@@ -1,0 +1,1 @@
+[{"domain":null,"method":"GET|HEAD","uri":"api\/health","name":null,"action":"Closure","middleware":["api"],"path":"routes\/api.php:10"}]

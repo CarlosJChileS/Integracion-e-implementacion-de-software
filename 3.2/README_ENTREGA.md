@@ -14,7 +14,7 @@ Este paquete contiene la guía recibida, el informe PDF con carátula institucio
 
 El productor envía eventos JSON a `POST /api/enrollment-events`, protegido con Sanctum. La petición valida `id`, `type`, `priority` y `data`. El `Message Filter` retiene prioridad `baja` y registra el motivo antes de invocar al router. Si el mensaje pasa el filtro, el `Content-Based Router` envía `enrollment.created`, `enrollment.updated` y `enrollment.cancelled` a tres clases consumidoras distintas. Un tipo desconocido se registra como `no_enrutables` con HTTP 202. Los datos incompletos se rechazan con HTTP 422.
 
-Las clases consumidoras llaman al servicio de inscripciones del proyecto y crean, actualizan o cancelan datos del usuario autenticado. **No se configuró un broker ni una cola real:** se simula la entrega a cada destino mediante clases Laravel invocadas sincrónicamente, según permite la guía cuando no hay broker. Las operaciones de negocio sí se comprueban sobre SQLite; la limitación corresponde al transporte por cola.
+Los mensajes aceptados pasan por la cola persistente Laravel `inscripciones` (driver `database`). La API devuelve 202 y un `message_id` sin esperar el efecto final. El worker `queue:work database --queue=inscripciones` llama a los consumidores existentes, que operan sobre SQLite para el usuario autenticado. En la corrida posterior a los seis casos, el worker procesó los tres eventos válidos en orden; la creación agregó una inscripción, la actualización la movió al curso de destino y la cancelación la eliminó. No se usa un broker externo.
 
 ## Reglas y pruebas
 
@@ -22,19 +22,20 @@ La tabla completa con condición, destino y justificación está en `documentaci
 
 | Caso | Resultado observado |
 |---|---|
-| 01 · Creación | `inscripciones`; HTTP 200 y alta persistida |
-| 02 · Actualización | `actualizaciones`; HTTP 200 y cambio persistido |
-| 03 · Cancelación | `cancelaciones`; HTTP 200 y baja persistida |
+| 01 · Creación | `inscripciones`; HTTP 202 y alta encolada |
+| 02 · Actualización | `actualizaciones`; HTTP 202 y actualización encolada |
+| 03 · Cancelación | `cancelaciones`; HTTP 202 y cancelación encolada |
 | 04 · Tipo desconocido | `no_enrutables`; HTTP 202, con registro y sin consumidor |
 | 05 · Prioridad baja | `filtrados`; HTTP 200, sin router ni consumidor |
 | 06 · Falta `course_slug` | HTTP 422 antes del filtro y del router |
 
-La carpeta `evidencias/postman/` contiene una captura PNG y una respuesta JSON saneada por caso, además del resumen de Postman CLI y las trazas correlacionadas del servidor. No se incluyen tokens ni secretos. La carpeta `evidencias/phpunit/` contiene los resultados verificables de la prueba funcional Laravel.
+La carpeta `evidencias/postman/` contiene una captura PNG y una respuesta JSON saneada por caso, además del resumen de Postman CLI y las trazas por correlation_id de la corrida final. La captura de requests muestra tres jobs pendientes antes del worker; al reanudarse, el worker procesó los tres y la cola quedó vacía. No se incluyen tokens ni secretos.
 
 ## Verificación
 
 - Postman CLI 1.90.0 contra Laravel local y una base SQLite aislada: **6 de 6 solicitudes y 6 de 6 assertions aprobadas**.
-- `EnrollmentEventRoutingTest`: **6 pruebas y 37 aserciones aprobadas**.
+- Worker observado: tres jobs válidos procesados; `jobs` pasó de 3 a 0; la secuencia creó, actualizó y canceló la inscripción de laboratorio.
+- `EnrollmentEventRoutingTest`: **9 pruebas y 42 aserciones aprobadas**, incluidas la aceptación en cola, el rechazo inválido y la acción persistente del job.
 - `EnrollmentContractTest`: **14 pruebas y 63 aserciones aprobadas**.
 
 Para repetir las pruebas automatizadas desde la raíz del repositorio Laravel:

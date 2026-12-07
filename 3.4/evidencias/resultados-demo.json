@@ -1,0 +1,61 @@
+{
+  "fecha_local": "2026-12-02",
+  "framework": "Laravel Framework 13.42.0",
+  "database": "SQLite aislado: demo.sqlite",
+  "solicitudes": [
+    {
+      "solicitud": "SOL-001",
+      "http_status": 201,
+      "solicitud_id": "01a23763-c9ab-7c9f-b99d-9def4cb01f29",
+      "correlation_id": "CORR-IS803-001",
+      "response": {
+        "data": {
+          "id": "01a23763-c9ab-7c9f-b99d-9def4cb01f29",
+          "course_id": "01a23763-6aa2-7fe7-bac8-684a808c760a",
+          "enrolled_at": "2026-12-02T15:33:36Z",
+          "cohort_id": null
+        }
+      },
+      "database_check": "The solicitud row exists and has exactly one matching audit row."
+    },
+    {
+      "solicitud": "SOL-002",
+      "http_status": 201,
+      "solicitud_id": "01a23763-cb4e-70cc-9f03-fb9751db9d48",
+      "correlation_id": "CORR-IS803-002",
+      "response": {
+        "data": {
+          "id": "01a23763-cb4e-70cc-9f03-fb9751db9d48",
+          "course_id": "01a23763-6ab1-7e45-99ed-38af0645347c",
+          "enrolled_at": "2026-12-02T15:33:36Z",
+          "cohort_id": null
+        }
+      },
+      "database_check": "The solicitud row exists and has exactly one matching audit row."
+    }
+  ],
+  "fallo": {
+    "scenario": "POST invalid course",
+    "http_status": 422,
+    "correlation_id": "CORR-FAIL-003",
+    "request": {
+      "course_slug": "missing-course"
+    },
+    "response": {
+      "message": "The selected course slug is invalid.",
+      "errors": {
+        "course_slug": [
+          "The selected course slug is invalid."
+        ]
+      }
+    },
+    "database_after_request": {
+      "enrollments": 2,
+      "solicitud_audits": 2,
+      "personal_access_tokens": 0
+    },
+    "verification": "No event-dispatch log; automated test asserts SolicitudCreada was not dispatched for the failed creation."
+  },
+  "reacciones_log": "reacciones.log",
+  "tokens_activos_en_db": 0
+}

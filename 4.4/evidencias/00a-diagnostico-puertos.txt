@@ -1,0 +1,4 @@
+Diagnóstico inicial de puertos: la primera prueba a localhost:8090 devolvió HTTP 501. Get-NetTCPConnection identificó el proceso local WsToastNotification (Wondershare NativePush) como ocupante de ese puerto.
+El primer Compose usó una red internal: true; los puertos de API y proxy no eran alcanzables desde el anfitrión. Se reemplazó por bridge y se asignó localhost:18090 al proxy.
+Comprobación tras el ajuste: docker compose ps mostró 127.0.0.1:18090->8080, 127.0.0.1:8001->8000 y 127.0.0.1:8002->8000. PostgreSQL sigue sin mapeo anfitrión.
+Respuesta correcta del proxy: HTTP 200, Server nginx y JSON instance_id api-8001.

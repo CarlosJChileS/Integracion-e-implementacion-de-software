@@ -1,0 +1,57 @@
+Pruebas ejecutadas desde el nodo cliente (contenedor is803-cliente)
+
+Comando: docker compose exec -T cliente curl -sS -i http://proxy:8080/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 18:35:59 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Host: proxy
+X-Powered-By: PHP/8.4.28
+Cache-Control: no-cache, private
+Access-Control-Allow-Origin: *
+
+{"status":"ok"}
+
+Comando: docker compose exec -T cliente curl -sS -i http://proxy:8080/files/README.txt
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 18:35:59 GMT
+Content-Type: text/plain
+Content-Length: 139
+Connection: keep-alive
+Last-Modified: Sat, 05 Dec 2026 18:28:56 GMT
+ETag: "6b1457e8-8b"
+Accept-Ranges: bytes
+
+SERVIDOR DE ARCHIVOS - IS803
+Este archivo se sirve desde el quinto nodo de la arquitectura y solo es accesible a través del proxy NGINX.
+
+Comando: docker compose exec -T cliente curl -sS -i http://proxy:8080/ruta-no-permitida
+HTTP/1.1 404 Not Found
+Server: nginx/1.31.10
+Date: Sat, 05 Dec 2026 18:35:59 GMT
+Content-Type: text/html
+Content-Length: 154
+Connection: keep-alive
+
+<html>
+<head><title>404 Not Found</title></head>
+<body>
+<center><h1>404 Not Found</h1></center>
+<hr><center>nginx/1.31.10</center>
+</body>
+</html>
+
+Comando: docker compose exec -T cliente curl --connect-timeout 3 -sS -v http://172.23.0.4:8000/api/health
+*   Trying 172.23.0.4:8000...
+* Connection timed out after 3002 milliseconds
+* closing connection #0
+curl: (28) Connection timed out after 3002 milliseconds
+
+Comando: docker compose exec -T cliente curl --connect-timeout 3 -sS -v telnet://172.23.0.2:5432
+*   Trying 172.23.0.2:5432...
+* Connection timed out after 3002 milliseconds
+* closing connection #0
+curl: (28) Connection timed out after 3002 milliseconds

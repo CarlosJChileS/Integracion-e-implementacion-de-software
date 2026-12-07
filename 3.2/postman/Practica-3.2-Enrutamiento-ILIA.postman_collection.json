@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "84f020d0-8887-432b-a702-132b77032032",
     "name": "Práctica 3.2 - Enrutamiento y filtrado ILIA",
-    "description": "Seis casos obligatorios de Content-Based Router y Message Filter en el endpoint existente de ILIA. La colección asume un token Sanctum en la variable secreta token; no se incluye ningún token en el archivo.",
+    "description": "Seis casos de router y filtro. Los tres eventos válidos responden 202 y se ejecutan en segundo plano en la cola inscripciones; para verificar el efecto final, inicia php artisan queue:work database --queue=inscripciones.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -17,6 +17,10 @@
     {
       "key": "correlation_id",
       "value": "practica-32-caso"
+    },
+    {
+      "key": "enrollment_id",
+      "value": "01a1fb53-db89-77ae-89b9-a79140cbe6e7"
     }
   ],
   "item": [
@@ -35,12 +39,16 @@
           },
           {
             "key": "X-Correlation-ID",
-            "value": "{{correlation_id}}-01"
+            "value": "practica-32-run-20261120-final-caso-01"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"type\": \"enrollment.created\",\n  \"priority\": \"normal\",\n  \"data\": { \"course_slug\": \"prompting-para-docentes\" }\n}",
+          "raw": "{\n  \"id\": \"11111111-1111-4111-8111-111111111111\",\n  \"type\": \"enrollment.created\",\n  \"priority\": \"normal\",\n  \"data\": { \"enrollment_id\": \"{{enrollment_id}}\", \"course_slug\": \"prompting-para-docentes\" }\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -55,8 +63,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200 y consumidor de inscripciones', () => { pm.response.to.have.status(200); const body = pm.response.json(); pm.expect(body.destination).to.eql('inscripciones'); pm.expect(body.status).to.eql('consumido'); pm.expect(body.effect.action).to.eql('created'); pm.expect(body.effect.enrollment_id).to.be.a('string'); });",
-              "pm.collectionVariables.set('enrollment_id', pm.response.json().effect.enrollment_id);"
+              "pm.test('HTTP 202 y job de inscripción encolado', () => { const b=pm.response.json(); pm.response.to.have.status(202); pm.expect(b.destination).to.eql('inscripciones'); pm.expect(b.status).to.eql('recibido'); pm.expect(b.queue).to.eql('inscripciones'); pm.expect(b.message_id).to.be.a('string'); });"
             ]
           }
         }
@@ -77,7 +84,11 @@
           },
           {
             "key": "X-Correlation-ID",
-            "value": "{{correlation_id}}-02"
+            "value": "practica-32-run-20261120-final-caso-02"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
           }
         ],
         "body": {
@@ -97,7 +108,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200 y actualización real', () => { const body = pm.response.json(); pm.response.to.have.status(200); pm.expect(body.destination).to.eql('actualizaciones'); pm.expect(body.effect.action).to.eql('updated'); pm.expect(body.effect.enrollment_id).to.eql(pm.collectionVariables.get('enrollment_id')); });"
+              "pm.test('HTTP 202 y job de actualización encolado', () => { const b=pm.response.json(); pm.response.to.have.status(202); pm.expect(b.destination).to.eql('actualizaciones'); pm.expect(b.status).to.eql('recibido'); pm.expect(b.queue).to.eql('inscripciones'); });"
             ]
           }
         }
@@ -118,7 +129,11 @@
           },
           {
             "key": "X-Correlation-ID",
-            "value": "{{correlation_id}}-03"
+            "value": "practica-32-run-20261120-final-caso-03"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
           }
         ],
         "body": {
@@ -138,7 +153,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200 y cancelación real', () => { const body = pm.response.json(); pm.response.to.have.status(200); pm.expect(body.destination).to.eql('cancelaciones'); pm.expect(body.effect.action).to.eql('cancelled'); pm.expect(body.effect.enrollment_id).to.eql(pm.collectionVariables.get('enrollment_id')); });"
+              "pm.test('HTTP 202 y job de cancelación encolado', () => { const b=pm.response.json(); pm.response.to.have.status(202); pm.expect(b.destination).to.eql('cancelaciones'); pm.expect(b.status).to.eql('recibido'); pm.expect(b.queue).to.eql('inscripciones'); });"
             ]
           }
         }
@@ -159,7 +174,11 @@
           },
           {
             "key": "X-Correlation-ID",
-            "value": "{{correlation_id}}-04"
+            "value": "practica-32-run-20261120-final-caso-04"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
           }
         ],
         "body": {
@@ -200,7 +219,11 @@
           },
           {
             "key": "X-Correlation-ID",
-            "value": "{{correlation_id}}-05"
+            "value": "practica-32-run-20261120-final-caso-05"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
           }
         ],
         "body": {
@@ -220,7 +243,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('HTTP 200 pero no ejecuta consumidor', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().destination).to.eql('filtrados'); pm.expect(pm.response.json().status).to.eql('filtrado'); });"
+              "pm.test('HTTP 200 y prioridad baja filtrada antes de cola', () => { const b=pm.response.json(); pm.response.to.have.status(200); pm.expect(b.destination).to.eql('filtrados'); pm.expect(b.status).to.eql('filtrado'); });"
             ]
           }
         }
@@ -241,7 +264,11 @@
           },
           {
             "key": "X-Correlation-ID",
-            "value": "{{correlation_id}}-06"
+            "value": "practica-32-run-20261120-final-caso-06"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
           }
         ],
         "body": {

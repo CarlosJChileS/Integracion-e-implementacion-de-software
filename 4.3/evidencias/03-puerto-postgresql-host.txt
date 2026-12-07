@@ -1,0 +1,10 @@
+Comando anfitrión: Test-NetConnection 127.0.0.1 -Port 5432 -InformationLevel Quiet
+TcpTestSucceeded=False
+
+Comando: docker compose ps
+NAME             IMAGE                        COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+is803-archivos   nginx:alpine                 "/docker-entrypoint.…"   archivos   3 minutes ago   Up 3 minutes (healthy)   80/tcp
+is803-backend    is803-practica-4-3-backend   "docker-php-entrypoi…"   backend    3 minutes ago   Up 3 minutes (healthy)   8000/tcp
+is803-cliente    curlimages/curl:8.12.1       "/entrypoint.sh sh -…"   cliente    3 minutes ago   Up 3 minutes             
+is803-postgres   postgres:16-alpine           "docker-entrypoint.s…"   database   3 minutes ago   Up 3 minutes (healthy)   5432/tcp
+is803-proxy      nginx:alpine                 "/docker-entrypoint.…"   proxy      3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:8088->8080/tcp, [::]:8088->8080/tcp
