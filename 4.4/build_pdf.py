@@ -18,30 +18,33 @@ pdfmetrics.registerFont(TTFont('Arial','C:/Windows/Fonts/arial.ttf'))
 pdfmetrics.registerFont(TTFont('Arial-Bold','C:/Windows/Fonts/arialbd.ttf'))
 pdfmetrics.registerFont(TTFont('Arial-Italic','C:/Windows/Fonts/ariali.ttf'))
 pdfmetrics.registerFontFamily('Arial',normal='Arial',bold='Arial-Bold',italic='Arial-Italic',boldItalic='Arial-Bold')
-navy=colors.HexColor('#315A6B'); green=colors.HexColor('#71998C'); ink=colors.HexColor('#26343C'); muted=colors.HexColor('#5E7079'); pale=colors.HexColor('#EDF3F4'); amber=colors.HexColor('#F5EFE2')
+black=colors.black; ink=colors.black; muted=colors.black; pale=colors.white
+navy=black; green=black
 styles=getSampleStyleSheet()
-styles.add(ParagraphStyle(name='H1x',fontName='Arial-Bold',fontSize=16,leading=19,textColor=navy,spaceAfter=5))
-styles.add(ParagraphStyle(name='H2x',fontName='Arial-Bold',fontSize=10.5,leading=13,textColor=green,spaceBefore=4,spaceAfter=3))
-styles.add(ParagraphStyle(name='Bodyx',fontName='Arial',fontSize=9.1,leading=12.1,textColor=ink,spaceAfter=4))
-styles.add(ParagraphStyle(name='Smallx',fontName='Arial',fontSize=7.3,leading=9.0,textColor=ink))
-styles.add(ParagraphStyle(name='Tinyx',fontName='Arial',fontSize=6.4,leading=7.6,textColor=ink))
-styles.add(ParagraphStyle(name='Codex',fontName='Courier',fontSize=6.7,leading=8.3,backColor=pale,borderPadding=5,spaceAfter=4))
+styles.add(ParagraphStyle(name='H1x',fontName='Arial-Bold',fontSize=18,leading=22,textColor=black,spaceAfter=8))
+styles.add(ParagraphStyle(name='H2x',fontName='Arial-Bold',fontSize=12,leading=15,textColor=black,spaceBefore=7,spaceAfter=5))
+styles.add(ParagraphStyle(name='Bodyx',fontName='Arial',fontSize=10.2,leading=14,textColor=black,spaceAfter=7))
+styles.add(ParagraphStyle(name='Smallx',fontName='Arial',fontSize=8.5,leading=11,textColor=black))
+styles.add(ParagraphStyle(name='Tinyx',fontName='Arial',fontSize=7.5,leading=9.5,textColor=black))
+styles.add(ParagraphStyle(name='Codex',fontName='Courier',fontSize=8.1,leading=11,backColor=colors.white,textColor=colors.black,borderPadding=6,spaceAfter=7))
 styles.add(ParagraphStyle(name='CenterCover',fontName='Arial-Bold',fontSize=12,leading=15,textColor=ink,alignment=TA_CENTER))
+styles.add(ParagraphStyle(name='TableHeadx',fontName='Arial-Bold',fontSize=8.5,leading=11,textColor=colors.white))
 def P(t,st='Bodyx'): return Paragraph(t,styles[st])
 def code(t): return Preformatted(t,styles['Codex'])
 def table(rows,widths,fontsize='Smallx'):
     cooked=[]
-    for row in rows:
-        cooked.append([x if isinstance(x,Paragraph) else P(str(x),fontsize) for x in row])
+    for row_index,row in enumerate(rows):
+        style='TableHeadx' if row_index == 0 else fontsize
+        cooked.append([x if isinstance(x,Paragraph) else P(str(x),style) for x in row])
     t=Table(cooked,colWidths=widths,repeatRows=1,hAlign='LEFT')
     t.setStyle(TableStyle([
-        ('BACKGROUND',(0,0),(-1,0),navy),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTNAME',(0,0),(-1,0),'Arial-Bold'),
-        ('GRID',(0,0),(-1,-1),.35,colors.HexColor('#CCD9DD')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,pale]),
+        ('BACKGROUND',(0,0),(-1,0),colors.black),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTNAME',(0,0),(-1,0),'Arial-Bold'),
+        ('GRID',(0,0),(-1,-1),.55,colors.black),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.white]),
         ('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),4),('RIGHTPADDING',(0,0),(-1,-1),4),
-        ('TOPPADDING',(0,0),(-1,-1),3),('BOTTOMPADDING',(0,0),(-1,-1),3),
+        ('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6),
     ])); return t
 def footer(c,d):
-    c.saveState(); c.setStrokeColor(colors.HexColor('#D6E0E3')); c.line(18*mm,14*mm,192*mm,14*mm); c.setFont('Arial',6.5); c.setFillColor(muted); c.drawString(18*mm,9*mm,'IS-803 · Práctica 4.4 · Carlos Chile'); c.drawRightString(192*mm,9*mm,str(d.page)); c.restoreState()
+    c.saveState(); c.setStrokeColor(colors.black); c.line(18*mm,14*mm,192*mm,14*mm); c.setFont('Arial',7.5); c.setFillColor(black); c.drawString(18*mm,9*mm,'IS-803 · Práctica 4.4 · Carlos Chile'); c.drawRightString(192*mm,9*mm,str(d.page)); c.restoreState()
 def cover(c,d):
     c.saveState(); w,h=A4; c.setLineWidth(4)
     c.setStrokeColor(navy); c.line(10*mm,h-10*mm,68*mm,h-10*mm); c.line(10*mm,h-10*mm,10*mm,h-75*mm); c.line(10*mm,h-45*mm,52*mm,h-45*mm)
